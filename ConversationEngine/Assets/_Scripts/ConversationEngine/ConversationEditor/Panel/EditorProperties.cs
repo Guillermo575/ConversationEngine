@@ -110,7 +110,21 @@ namespace ConversationEngine.ConversationEditor.Panel
             EditorGUILayout.LabelField("Conversation", EditorStyles.boldLabel);
             EditorGUI.BeginChangeCheck();
             string newTitulo = EditorGUILayout.TextField(new GUIContent("Title", ""), conversationData.Title ?? "", GUILayout.ExpandWidth(true));
-            Language newDefaultLanguage = (Language)EditorGUILayout.EnumPopup(new GUIContent("Default Language", "Language used when no alternate text is available."), ConversationNodeUtility.ParseLanguage(conversationData.language));
+            string[] enumLanguages = System.Enum.GetNames(typeof(Language));
+            string[] languageLabels = new string[enumLanguages.Length + 1];
+            string[] languageValues = new string[enumLanguages.Length + 1];
+            languageLabels[0] = "(None)";
+            languageValues[0] = "";
+            for (int i = 0; i < enumLanguages.Length; i++)
+            {
+                languageLabels[i + 1] = enumLanguages[i];
+                languageValues[i + 1] = enumLanguages[i];
+            }
+            string currentLanguageValue = conversationData.language ?? "";
+            int currentLanguageIndex = System.Array.IndexOf(languageValues, currentLanguageValue);
+            if (currentLanguageIndex < 0) currentLanguageIndex = 0;
+            int newLanguageIndex = EditorGUILayout.Popup(new GUIContent("Default Language", "Language used when no alternate text is available. (None) means no default language selected."), currentLanguageIndex, languageLabels, GUILayout.ExpandWidth(true));
+            string newDefaultLanguage = languageValues[newLanguageIndex];
             EditorGUILayout.LabelField(new GUIContent("Description", ""));
             var descriptionFieldStyle = new GUIStyle(EditorStyles.textArea) { wordWrap = true };
             string newDescripcion = EditorGUILayout.TextArea(conversationData.Description ?? "", descriptionFieldStyle, GUILayout.ExpandWidth(true), GUILayout.MinHeight(70f));
@@ -118,7 +132,7 @@ namespace ConversationEngine.ConversationEditor.Panel
             {
                 RegisterUndoState("Edit Conversation Metadata");
                 conversationData.Title = newTitulo;
-                conversationData.language = newDefaultLanguage.ToString();
+                conversationData.language = newDefaultLanguage;
                 conversationData.Description = newDescripcion;
                 MarkDirty();
             }
