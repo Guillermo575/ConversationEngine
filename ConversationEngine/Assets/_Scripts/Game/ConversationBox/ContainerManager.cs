@@ -166,8 +166,8 @@ namespace Game.ConversationBox
         }
         public void ProcessNodeText(ConversationNode conversationNode)
         {
-            txtTile.text = getTitle(CursorNode, String.Empty);
-            dialogueBox.StartTyping(getText(CursorNode, String.Empty));
+            txtTile.text = getTitle(CursorNode, gameManager.getDefaultLanguage());
+            dialogueBox.StartTyping(getText(CursorNode, gameManager.getDefaultLanguage()));
         }
         public string getText(ConversationNode conversationNode, string language)
         {

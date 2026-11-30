@@ -1,10 +1,13 @@
 using Codice.Client.BaseCommands;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class GameManager : MonoBehaviour
 {
     #region Variables
     [SerializeField] private InputActionAsset MainInput;
+    [SerializeField] private bool useDefaultLanguage = false;
+    [SerializeField] private ConversationEngine.ConversationScheme.Language defaultLanguage;
     #endregion
 
     #region Singleton
@@ -65,5 +68,7 @@ public class GameManager : MonoBehaviour
         if (submitAction == null) return false;
         return submitAction.WasPerformedThisFrame();
     }
+    public bool getUseDefaultLanguage() { return useDefaultLanguage; }
+    public string getDefaultLanguage() { return useDefaultLanguage ? defaultLanguage.ToString() : string.Empty; }
     #endregion
 }

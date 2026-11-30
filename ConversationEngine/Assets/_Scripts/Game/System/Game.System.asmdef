@@ -2,6 +2,7 @@
     "name": "Game.System",
     "rootNamespace": "Game.System",
     "references": [
+        "ConversationEngine.ConversationScheme",
         "Unity.InputSystem"
     ],
     "includePlatforms": [],
