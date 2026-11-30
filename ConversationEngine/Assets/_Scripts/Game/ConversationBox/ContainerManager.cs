@@ -1,10 +1,11 @@
 using ConversationEngine.ConversationScheme;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 namespace Game.ConversationBox
 {
     public class ContainerManager : MonoBehaviour
@@ -165,8 +166,20 @@ namespace Game.ConversationBox
         }
         public void ProcessNodeText(ConversationNode conversationNode)
         {
-            txtTile.text = conversationNode.Title;
-            dialogueBox.StartTyping(CursorNode.Text);
+            txtTile.text = getTitle(CursorNode, String.Empty);
+            dialogueBox.StartTyping(getText(CursorNode, String.Empty));
+        }
+        public string getText(ConversationNode conversationNode, string language)
+        {
+            if (String.IsNullOrEmpty(language)) return conversationNode.Text;
+            var lst = (from x in conversationNode.lstAlternateText where x.language == language select x).ToList();
+            return lst.Count() > 0 ? lst.First().Text : conversationNode.Text;
+        }
+        public string getTitle(ConversationNode conversationNode, string language)
+        {
+            if (String.IsNullOrEmpty(language)) return conversationNode.Title;
+            var lst = (from x in conversationNode.lstAlternateTitle where x.language == language select x).ToList();
+            return lst.Count() > 0 ? lst.First().Text : conversationNode.Title;
         }
         #endregion
 
