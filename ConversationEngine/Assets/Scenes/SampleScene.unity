@@ -615,6 +615,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MainInput: {fileID: -944628639613478452, guid: c53291264261d014eb135244f26ed25a, type: 3}
+  useDefaultLanguage: 0
+  defaultLanguage: 0
 --- !u!4 &482603169
 Transform:
   m_ObjectHideFlags: 0

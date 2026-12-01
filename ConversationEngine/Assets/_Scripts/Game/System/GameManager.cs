@@ -1,5 +1,6 @@
 using Codice.Client.BaseCommands;
 using System;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class GameManager : MonoBehaviour
@@ -72,3 +73,23 @@ public class GameManager : MonoBehaviour
     public string getDefaultLanguage() { return useDefaultLanguage ? defaultLanguage.ToString() : string.Empty; }
     #endregion
 }
+#if UNITY_EDITOR
+[CustomEditor(typeof(GameManager))]
+public class VisibilityControllerEditor : Editor
+{
+    public override void OnInspectorGUI()
+    {
+        serializedObject.Update();
+        SerializedProperty MainInputProp = serializedObject.FindProperty("MainInput");
+        SerializedProperty useDefaultLanguageProp = serializedObject.FindProperty("useDefaultLanguage");
+        SerializedProperty defaultLanguageProp = serializedObject.FindProperty("defaultLanguage");
+        EditorGUILayout.PropertyField(MainInputProp);
+        EditorGUILayout.PropertyField(useDefaultLanguageProp);
+        if (useDefaultLanguageProp.boolValue)
+        {
+            EditorGUILayout.PropertyField(defaultLanguageProp);
+        }
+        serializedObject.ApplyModifiedProperties();
+    }
+}
+#endif
