@@ -148,6 +148,11 @@ namespace ConversationEngine.ConversationScheme
             if (string.IsNullOrWhiteSpace(audioChannelTypeValue)) return AudioChannelType.BackgroundMusic;
             return System.Enum.TryParse(audioChannelTypeValue, true, out AudioChannelType parsedAudioChannelType) ? parsedAudioChannelType : AudioChannelType.BackgroundMusic;
         }
+        public static ImageSceneType ParseImageSceneType(string imageSceneTypeValue)
+        {
+            if (string.IsNullOrWhiteSpace(imageSceneTypeValue)) return ImageSceneType.Background;
+            return System.Enum.TryParse(imageSceneTypeValue, true, out ImageSceneType parsedImageSceneType) ? parsedImageSceneType : ImageSceneType.Background;
+        }
         #endregion
 
         #region JSON Serialization Helper

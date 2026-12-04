@@ -155,6 +155,10 @@ namespace ConversationEngine.ConversationEditor.Panel
                 EditorGUILayout.BeginVertical("box");
                 EditorGUI.BeginChangeCheck();
                 resource.Id = EditorGUILayout.TextField("ID", resource.Id);
+                if (resource is SceneBackground sceneBackground)
+                {
+                    sceneBackground.ImageType = EditorGUILayout.EnumPopup(new GUIContent("Image Type", "Scene background category."), ConversationNodeUtility.ParseImageSceneType(sceneBackground.ImageType)).ToString();
+                }
                 if (EditorGUI.EndChangeCheck())
                 {
                     RegisterUndoState($"Edit {typeName} Id");
@@ -173,6 +177,7 @@ namespace ConversationEngine.ConversationEditor.Panel
                         RegisterUndoState($"Set {typeName} Path");
                         resource.Path = changedPath;
                         resource.GUID = AssetDatabase.AssetPathToGUID(changedPath);
+                        if (string.IsNullOrWhiteSpace(resource.Id)) resource.Id = GetAssetNameWithoutExtension(changedPath);
                         MarkDirty();
                     }
                 }
@@ -232,6 +237,7 @@ namespace ConversationEngine.ConversationEditor.Panel
                         RegisterUndoState("Set Audio Background Path");
                         resource.Path = changedPath;
                         resource.GUID = AssetDatabase.AssetPathToGUID(changedPath);
+                        if (string.IsNullOrWhiteSpace(resource.Id)) resource.Id = GetAssetNameWithoutExtension(changedPath);
                         MarkDirty();
                     }
                 }
@@ -424,6 +430,11 @@ namespace ConversationEngine.ConversationEditor.Panel
             if (string.IsNullOrWhiteSpace(fileName)) return "..." + path.Substring(path.Length - (maxLength - 3));
             int tailLength = Mathf.Clamp(fileName.Length + 12, 16, maxLength - 3);
             return "..." + path.Substring(path.Length - tailLength);
+        }
+        private string GetAssetNameWithoutExtension(string assetPath)
+        {
+            if (string.IsNullOrWhiteSpace(assetPath)) return "";
+            return Path.GetFileNameWithoutExtension(assetPath) ?? "";
         }
         #endregion
 

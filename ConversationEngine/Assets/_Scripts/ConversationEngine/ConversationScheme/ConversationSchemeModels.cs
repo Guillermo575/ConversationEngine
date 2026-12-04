@@ -36,6 +36,15 @@ namespace ConversationEngine.ConversationScheme
     [Serializable]
     public class SceneBackground : Resource
     {
+        public string ImageType = ImageSceneType.Background.ToString();
+    }
+
+    public enum ImageSceneType
+    {
+        Background,
+        Back,
+        Front,
+        ImageTitle
     }
 
     [Serializable]
