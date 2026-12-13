@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 namespace Game.ConversationBox
 {
-    public class ContainerMain : MonoBehaviour
+    public class TextContainer : MonoBehaviour
     {
         #region Variables
         [SerializeField] private TextMeshProUGUI textMeshPro;

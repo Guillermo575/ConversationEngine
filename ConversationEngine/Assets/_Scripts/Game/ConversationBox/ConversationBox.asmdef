@@ -5,7 +5,8 @@
         "ConversationEngine.ConversationScheme",
         "Game.System",
         "ConversationEngine.GameHelper",
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "ConversationEngine.SceneBuilder"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

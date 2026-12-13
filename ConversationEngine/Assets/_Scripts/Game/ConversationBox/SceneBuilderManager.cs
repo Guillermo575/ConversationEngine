@@ -1,4 +1,5 @@
 using ConversationEngine.ConversationScheme;
+using ConversationEngine.SceneBuilder;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,16 +9,28 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 namespace Game.ConversationBox
 {
-    public class ContainerManager : MonoBehaviour
+    public class SceneBuilderManager : MonoBehaviour
     {
         #region Public Variables
-        public TextMeshProUGUI txtTile;
-        public ContainerMain dialogueBox;
-        public Transform optionContainer;
-        public GameObject btnOption;
-        public GameObject pnlNext;
         //[ConversationFileFilter]
         public TextAsset conversationFile;
+
+        [Header("Text Containers")]
+        public TextMeshProUGUI txtTile;
+        public TextContainer textContainer;
+        public GameObject pnlNext;
+
+        [Header("Options")]
+        public Transform optionContainer;
+        public GameObject btnOption;
+
+        [Header("Resource Manager")]
+        public SoundLibrary audioLibrary;
+        public ActorManager actorManager;
+        public SingleImageManager imageBackgroundManager;
+        public SingleImageManager imageTitleManager;
+        public GameObject backImage;
+        public GameObject frontImage;
         #endregion
 
         #region Private Variables
@@ -38,14 +51,14 @@ namespace Game.ConversationBox
         {
             if (gameManager.IsTriggered("Pause"))
             {
-                dialogueBox.PauseOrResumeTyping();
+                textContainer.PauseOrResumeTyping();
             }
             var IsPressed = gameManager.IsTriggered("Submit");
             Debug.Log($"IsPressed: {IsPressed}");
-            pnlNext.SetActive(dialogueBox.IsTextFinished);
-            if (!string.IsNullOrEmpty(dialogueBox.fullText))
+            pnlNext.SetActive(textContainer.IsTextFinished);
+            if (!string.IsNullOrEmpty(textContainer.fullText))
             {
-                if (dialogueBox.IsTextFinished)
+                if (textContainer.IsTextFinished)
                 {
                     if (CursorNode.Options != null && CursorNode.Options.Count > 0)
                     {
@@ -75,7 +88,7 @@ namespace Game.ConversationBox
                 {
                     if (IsPressed)
                     {
-                        dialogueBox.StopTyping();
+                        textContainer.StopTyping();
                     }
                 }
             }
@@ -167,7 +180,7 @@ namespace Game.ConversationBox
         public void ProcessNodeText(ConversationNode conversationNode)
         {
             txtTile.text = getTitle(CursorNode, gameManager.getDefaultLanguage());
-            dialogueBox.StartTyping(getText(CursorNode, gameManager.getDefaultLanguage()));
+            textContainer.StartTyping(getText(CursorNode, gameManager.getDefaultLanguage()));
         }
         public string getText(ConversationNode conversationNode, string language)
         {

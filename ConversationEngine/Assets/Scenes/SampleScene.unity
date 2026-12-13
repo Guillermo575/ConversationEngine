@@ -861,12 +861,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 250b606f8b3bf5645add7bc290eb58f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  conversationFile: {fileID: 2065243927340747216, guid: 026009b021e1f31458e8d8c93b074eb0, type: 3}
   txtTile: {fileID: 528254007}
-  dialogueBox: {fileID: 282784226}
+  textContainer: {fileID: 282784226}
+  pnlNext: {fileID: 1453969638}
   optionContainer: {fileID: 263984819}
   btnOption: {fileID: 48856304}
-  pnlNext: {fileID: 1453969638}
-  conversationFile: {fileID: 2065243927340747216, guid: 026009b021e1f31458e8d8c93b074eb0, type: 3}
+  audioLibrary: {fileID: 0}
+  actorManager: {fileID: 0}
+  imageBackgroundManager: {fileID: 0}
+  imageTitleManager: {fileID: 0}
+  backImage: {fileID: 0}
+  frontImage: {fileID: 0}
 --- !u!95 &610212024
 Animator:
   serializedVersion: 7
