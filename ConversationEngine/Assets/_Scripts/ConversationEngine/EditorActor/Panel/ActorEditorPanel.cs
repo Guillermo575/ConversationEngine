@@ -13,6 +13,7 @@ namespace ConversationEngine.EditorActor.Panel
         #region State
         private Vector2 scrollPosition;
         private readonly Dictionary<Actor, Language> selectedAlternateLanguageByActor = new Dictionary<Actor, Language>();
+        private readonly Dictionary<int, int> selectedNestedResourceIndexByBodyPartId = new Dictionary<int, int>();
         private const float iconPathLabelWidth = 76f;
         private const float compactPathLabelWidth = 48f;
         #endregion
@@ -252,7 +253,7 @@ namespace ConversationEngine.EditorActor.Panel
                 GUIStyle buttonStyle = isSelected ? EditorStyles.miniButtonMid : EditorStyles.miniButton;
                 string title = string.IsNullOrEmpty(bodyPart.Name) ? "bodypart" : bodyPart.Name;
                 string hiddenSuffix = isVisible ? "" : " (Hidden)";
-                if (GUILayout.Button(new GUIContent(title + " [" + bodyPart.Id + "]" + hiddenSuffix, "Select this body part."), buttonStyle)) selectedBodyPartId = bodyPart.Id;
+                if (DrawSelectableButton(title + " [" + bodyPart.Id + "]" + hiddenSuffix, "Select this body part.", isSelected, buttonStyle)) selectedBodyPartId = bodyPart.Id;
                 if (!isMainBodyPart)
                 {
                     bool canMoveUp = i > 1;
@@ -289,6 +290,7 @@ namespace ConversationEngine.EditorActor.Panel
                             continue;
                         }
                         actor.BodyParts.RemoveAt(i);
+                        selectedNestedResourceIndexByBodyPartId.Remove(bodyPart.Id);
                         hiddenBodyPartIds.Remove(bodyPart.Id);
                         if (selectedBodyPartId == bodyPart.Id) selectedBodyPartId = actor.BodyParts.Count > 0 ? actor.BodyParts[0].Id : 0;
                         changed = true;
@@ -422,6 +424,7 @@ namespace ConversationEngine.EditorActor.Panel
         private bool DrawNestedResources(BodyPartData bodyPart, string actorAssetPath, System.Action<int, int> onPreviewResourceRequested)
         {
             bool changed = false;
+            int selectedResourceIndex = GetSelectedNestedResourceIndex(bodyPart);
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.LabelField(new GUIContent("Nested Resources", "Resources available for this body part."), EditorStyles.miniBoldLabel);
             if (DrawAddButton("Add a new nested resource for this body part."))
@@ -451,7 +454,13 @@ namespace ConversationEngine.EditorActor.Panel
                 if (nestedResource.PivotPoints == null) nestedResource.PivotPoints = new List<PivotPoint>();
                 EditorGUILayout.BeginVertical("box");
                 EditorGUILayout.BeginHorizontal();
-                if (GUILayout.Button(new GUIContent("Resource " + i, "Preview this nested resource in graph."), EditorStyles.miniButtonLeft)) onPreviewResourceRequested?.Invoke(bodyPart.Id, i);
+                bool isSelectedResource = selectedResourceIndex == i;
+                if (DrawSelectableButton("Resource " + i, "Preview this nested resource in graph.", isSelectedResource, EditorStyles.miniButtonLeft))
+                {
+                    selectedResourceIndex = i;
+                    SetSelectedNestedResourceIndex(bodyPart, selectedResourceIndex);
+                    onPreviewResourceRequested?.Invoke(bodyPart.Id, i);
+                }
                 if (DrawDeleteButton("Delete this resource."))
                 {
                     if (!EditorUtility.DisplayDialog("Delete Resource", "Delete this nested resource?", "Delete", "Cancel"))
@@ -461,6 +470,9 @@ namespace ConversationEngine.EditorActor.Panel
                         continue;
                     }
                     bodyPart.NestedResources.RemoveAt(i);
+                    if (selectedResourceIndex == i) selectedResourceIndex = -1;
+                    else if (selectedResourceIndex > i) selectedResourceIndex--;
+                    SetSelectedNestedResourceIndex(bodyPart, selectedResourceIndex);
                     changed = true;
                     i--;
                     EditorGUILayout.EndHorizontal();
@@ -525,6 +537,34 @@ namespace ConversationEngine.EditorActor.Panel
         private bool DrawReorderButton(string label, string tooltip)
         {
             return GUILayout.Button(new GUIContent(label, tooltip), GUILayout.Width(42f));
+        }
+        private bool DrawSelectableButton(string label, string tooltip, bool isSelected, GUIStyle buttonStyle)
+        {
+            Color previousBackgroundColor = GUI.backgroundColor;
+            if (isSelected) GUI.backgroundColor = new Color(0.25f, 0.6f, 0.95f, 1f);
+            bool clicked = GUILayout.Button(new GUIContent(label, tooltip), buttonStyle);
+            GUI.backgroundColor = previousBackgroundColor;
+            return clicked;
+        }
+        #endregion
+
+        #region Resource Selection
+        private int GetSelectedNestedResourceIndex(BodyPartData bodyPart)
+        {
+            if (bodyPart?.NestedResources == null || bodyPart.NestedResources.Count == 0) return -1;
+            if (!selectedNestedResourceIndexByBodyPartId.TryGetValue(bodyPart.Id, out int selectedResourceIndex)) return -1;
+            if (selectedResourceIndex < 0 || selectedResourceIndex >= bodyPart.NestedResources.Count) return -1;
+            return selectedResourceIndex;
+        }
+        private void SetSelectedNestedResourceIndex(BodyPartData bodyPart, int selectedResourceIndex)
+        {
+            if (bodyPart == null) return;
+            if (selectedResourceIndex < 0)
+            {
+                selectedNestedResourceIndexByBodyPartId.Remove(bodyPart.Id);
+                return;
+            }
+            selectedNestedResourceIndexByBodyPartId[bodyPart.Id] = selectedResourceIndex;
         }
         #endregion
 
@@ -666,7 +706,7 @@ namespace ConversationEngine.EditorActor.Panel
             pivotIds.Clear();
             pivotLabels.Clear();
             pivotIds.Add(0);
-            pivotLabels.Add("Actor Main Pivot [0]");
+            pivotLabels.Add("None");
             if (actor?.BodyParts == null) return;
             HashSet<int> usedIds = new HashSet<int> { 0 };
             foreach (var bodyPart in actor.BodyParts)
