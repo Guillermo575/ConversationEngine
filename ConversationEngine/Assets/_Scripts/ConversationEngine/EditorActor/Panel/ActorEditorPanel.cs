@@ -48,7 +48,7 @@ namespace ConversationEngine.EditorActor.Panel
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.LabelField(new GUIContent("Icon Path", "Icon path used by conversation resources."), GUILayout.Width(iconPathLabelWidth));
             string iconPathLabel = string.IsNullOrEmpty(actor.IconPath) ? "(no file selected)" : actor.IconPath;
-            string iconPathTooltip = "Read-only icon path relative to the .actor root folder. GUID: " + (string.IsNullOrWhiteSpace(actor.IconPathGUID) ? "(empty)" : actor.IconPathGUID);
+            string iconPathTooltip = "Read-only icon path (relative to .actor root or Assets path). GUID: " + (string.IsNullOrWhiteSpace(actor.IconPathGUID) ? "(empty)" : actor.IconPathGUID);
             EditorGUILayout.LabelField(new GUIContent(iconPathLabel, iconPathTooltip), EditorStyles.textField, GUILayout.Height(EditorGUIUtility.singleLineHeight));
             if (GUILayout.Button(new GUIContent("...", "Change icon file path."), GUILayout.Width(28f)))
             {
@@ -102,9 +102,9 @@ namespace ConversationEngine.EditorActor.Panel
                 EditorGUI.BeginChangeCheck();
                 soundEffect.Id = EditorGUILayout.TextField(new GUIContent("Id", "Sound effect id."), soundEffect.Id);
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField(new GUIContent("Path", "Sound effect path relative to the .actor root folder."), GUILayout.Width(compactPathLabelWidth));
+                EditorGUILayout.LabelField(new GUIContent("Path", "Sound effect path relative to the .actor root folder or an Assets path."), GUILayout.Width(compactPathLabelWidth));
                 string soundPathLabel = string.IsNullOrEmpty(soundEffect.Path) ? "(no file selected)" : soundEffect.Path;
-                string soundPathTooltip = "Read-only sound path relative to the .actor root folder. GUID: " + (string.IsNullOrWhiteSpace(soundEffect.GUID) ? "(empty)" : soundEffect.GUID);
+                string soundPathTooltip = "Read-only sound path (relative to .actor root or Assets path). GUID: " + (string.IsNullOrWhiteSpace(soundEffect.GUID) ? "(empty)" : soundEffect.GUID);
                 EditorGUILayout.LabelField(new GUIContent(soundPathLabel, soundPathTooltip), EditorStyles.textField, GUILayout.Height(EditorGUIUtility.singleLineHeight));
                 if (GUILayout.Button(new GUIContent("...", "Change sound effect file path."), GUILayout.Width(28f)))
                 {
@@ -473,7 +473,7 @@ namespace ConversationEngine.EditorActor.Panel
                 EditorGUILayout.BeginHorizontal();
                 EditorGUILayout.LabelField(new GUIContent("Path", "Resource path relative to the .actor root folder."), GUILayout.Width(36f));
                 string resourcePathLabel = string.IsNullOrEmpty(nestedResource.Path) ? "(no file selected)" : nestedResource.Path;
-                string resourcePathTooltip = "Read-only resource path relative to the .actor root folder. GUID: " + (string.IsNullOrWhiteSpace(nestedResource.GUID) ? "(empty)" : nestedResource.GUID);
+                string resourcePathTooltip = "Read-only resource path (relative to .actor root or Assets path). GUID: " + (string.IsNullOrWhiteSpace(nestedResource.GUID) ? "(empty)" : nestedResource.GUID);
                 EditorGUILayout.LabelField(new GUIContent(resourcePathLabel, resourcePathTooltip), EditorStyles.textField, GUILayout.Height(EditorGUIUtility.singleLineHeight));
                 if (GUILayout.Button(new GUIContent("...", "Change resource file path."), GUILayout.Width(28f)))
                 {

@@ -410,18 +410,24 @@ namespace ConversationEngine.EditorActor.Helper
             }
             actorRootFolder = actorRootFolder.Replace("\\", "/");
             string normalizedFilePath = Path.GetFullPath(absoluteResourcePath).Replace("\\", "/");
-            if (!normalizedFilePath.StartsWith(actorRootFolder + "/") && normalizedFilePath != actorRootFolder)
+            if (normalizedFilePath.StartsWith(actorRootFolder + "/") || normalizedFilePath == actorRootFolder)
             {
-                errorMessage = "Selected file must be inside the same root folder as the .actor file.";
-                return false;
+                relativePath = normalizedFilePath.Substring(actorRootFolder.Length).TrimStart('/');
+                if (string.IsNullOrWhiteSpace(relativePath))
+                {
+                    errorMessage = "Could not resolve a valid relative resource path.";
+                    return false;
+                }
+                return true;
             }
-            relativePath = normalizedFilePath.Substring(actorRootFolder.Length).TrimStart('/');
-            if (string.IsNullOrWhiteSpace(relativePath))
+            string assetPath = ToAssetPath(normalizedFilePath);
+            if (IsValidAssetPath(assetPath))
             {
-                errorMessage = "Could not resolve a valid relative resource path.";
-                return false;
+                relativePath = assetPath;
+                return true;
             }
-            return true;
+            errorMessage = "Selected file must be inside the actor root folder or inside the Unity Assets folder.";
+            return false;
         }
         public static bool TryGetAudioPathRelativeToActor(string actorAssetPath, string absoluteResourcePath, out string relativePath, out string errorMessage)
         {
@@ -451,18 +457,24 @@ namespace ConversationEngine.EditorActor.Helper
             }
             actorRootFolder = actorRootFolder.Replace("\\", "/");
             string normalizedFilePath = Path.GetFullPath(absoluteResourcePath).Replace("\\", "/");
-            if (!normalizedFilePath.StartsWith(actorRootFolder + "/") && normalizedFilePath != actorRootFolder)
+            if (normalizedFilePath.StartsWith(actorRootFolder + "/") || normalizedFilePath == actorRootFolder)
             {
-                errorMessage = "Selected audio file must be inside the same root folder as the .actor file.";
-                return false;
+                relativePath = normalizedFilePath.Substring(actorRootFolder.Length).TrimStart('/');
+                if (string.IsNullOrWhiteSpace(relativePath))
+                {
+                    errorMessage = "Could not resolve a valid relative audio path.";
+                    return false;
+                }
+                return true;
             }
-            relativePath = normalizedFilePath.Substring(actorRootFolder.Length).TrimStart('/');
-            if (string.IsNullOrWhiteSpace(relativePath))
+            string assetPath = ToAssetPath(normalizedFilePath);
+            if (IsValidAssetPath(assetPath))
             {
-                errorMessage = "Could not resolve a valid relative audio path.";
-                return false;
+                relativePath = assetPath;
+                return true;
             }
-            return true;
+            errorMessage = "Selected audio file must be inside the actor root folder or inside the Unity Assets folder.";
+            return false;
         }
         public static string BuildResourceIdFromPath(string relativePath)
         {

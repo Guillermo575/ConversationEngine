@@ -17,7 +17,7 @@ namespace ConversationEngine.EditorActor.Setup
             string json = ActorEditorHelpers.SerializeActor(ActorEditorHelpers.CreateDefaultActor());
             File.WriteAllText(fullPath, json);
             AssetDatabase.Refresh();
-            string relativePath = "Assets" + fullPath.Substring(Application.dataPath.Length);
+            string relativePath = GetProjectRelativeAssetPath(fullPath);
             Object asset = AssetDatabase.LoadAssetAtPath<Object>(relativePath);
             Selection.activeObject = asset;
             EditorGUIUtility.PingObject(asset);
@@ -79,6 +79,15 @@ namespace ConversationEngine.EditorActor.Setup
             if (string.IsNullOrWhiteSpace(selectedAssetPath)) return "";
             if (!selectedAssetPath.EndsWith(".actor", System.StringComparison.OrdinalIgnoreCase)) return "";
             return Path.GetFullPath(selectedAssetPath);
+        }
+        private static string GetProjectRelativeAssetPath(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path)) return "Assets";
+            string normalizedPath = path.Replace('\\', '/');
+            if (normalizedPath.StartsWith("Assets/", System.StringComparison.OrdinalIgnoreCase)) return normalizedPath;
+            string normalizedDataPath = Application.dataPath.Replace('\\', '/');
+            if (normalizedPath.StartsWith(normalizedDataPath, System.StringComparison.OrdinalIgnoreCase)) return "Assets" + normalizedPath.Substring(normalizedDataPath.Length);
+            return AssetDatabase.GetAssetPath(AssetDatabase.LoadAssetAtPath<Object>(normalizedPath));
         }
     }
 }
