@@ -2,6 +2,20 @@
   "Title": "EJEMPLO",
   "Description": "ASI FUNCIONA EL EDITOR DE CONVERSACIONES",
   "ResourceManager": {
+    "SceneBackgrounds": [
+      {
+        "Id": "bg_tavern",
+        "Path": "Assets/Resources/Background/bg_tavern.png",
+        "GUID": "a3b78c8f7d403b94e848cf6c6b41ad00",
+        "ImageType": "Background"
+      },
+      {
+        "Id": "It_End",
+        "Path": "Assets/Resources/Background/It_End.png",
+        "GUID": "cac17a6bb3a3b0e428c147b7f280048e",
+        "ImageType": "Background"
+      }
+    ],
     "Actors": [
       {
         "Id": "Actor1",

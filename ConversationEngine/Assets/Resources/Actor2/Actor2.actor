@@ -1,0 +1,96 @@
+{
+  "Id": "Actor2",
+  "Path": "Actor2.actor",
+  "GUID": "90d6f2ea245ce294f89bec5b9fb15639",
+  "IconPath": "Actor2.png",
+  "IconPathGUID": "bf196717802781f44a68956fdf47ba2f",
+  "BodyParts": [
+    {
+      "Id": 1,
+      "Name": "main",
+      "AttachToPivotId": 0,
+      "PivotPoints": [
+        {
+          "Id": 1,
+          "Name": "pivot_torso",
+          "X": 3.0,
+          "Y": -112.0
+        }
+      ]
+    },
+    {
+      "Id": 2,
+      "Name": "torso",
+      "AttachToPivotId": 1,
+      "NestedResources": [
+        {
+          "Id": "Assets_Resources_Actor1_BodyPart_Torso_png",
+          "Path": "Assets/Resources/Actor1/BodyPart_Torso.png",
+          "GUID": "00e15415a9230fa48ba6635b3c283e95"
+        }
+      ],
+      "PivotPoints": [
+        {
+          "Id": 2,
+          "Name": "pivot_head",
+          "X": -4.0,
+          "Y": 159.0
+        }
+      ]
+    },
+    {
+      "Id": 3,
+      "Name": "head",
+      "AttachToPivotId": 2,
+      "NestedResources": [
+        {
+          "Id": "Assets_Resources_Actor1_BodyPart_Head_png",
+          "Path": "Assets/Resources/Actor1/BodyPart_Head.png",
+          "GUID": "82d042652070a144fa83dd8cacbc6086"
+        }
+      ],
+      "PivotPoints": [
+        {
+          "Id": 3,
+          "Name": "pivot_eyes",
+          "X": 0.0,
+          "Y": 33.0
+        },
+        {
+          "Id": 4,
+          "Name": "pivot_mouth",
+          "X": -2.0,
+          "Y": -60.0
+        }
+      ]
+    },
+    {
+      "Id": 4,
+      "Name": "eyes",
+      "AttachToPivotId": 3,
+      "NestedResources": [
+        {
+          "Id": "BodyPart_Eyes_Animated_prefab",
+          "Path": "BodyPart_Eyes_Animated.prefab",
+          "GUID": "d8588dea3a60e054599697946bb99918"
+        }
+      ]
+    },
+    {
+      "Id": 5,
+      "Name": "mouth",
+      "AttachToPivotId": 4,
+      "NestedResources": [
+        {
+          "Id": "BodyPart_Mouth_Animated_prefab",
+          "Path": "BodyPart_Mouth_Animated.prefab",
+          "GUID": "ee5635316cfd5ac428327fa4ed4cda52"
+        }
+      ]
+    }
+  ],
+  "Size": {
+    "x": 300.0,
+    "y": 400.0
+  }
+}
