@@ -16,6 +16,7 @@ namespace ConversationEngine.EditorActor.Panel
         private readonly Dictionary<int, int> selectedNestedResourceIndexByBodyPartId = new Dictionary<int, int>();
         private const float iconPathLabelWidth = 76f;
         private const float compactPathLabelWidth = 48f;
+        private const float compactNumericLabelWidth = 12f;
         #endregion
 
         #region Panel Draw
@@ -44,7 +45,16 @@ namespace ConversationEngine.EditorActor.Panel
             EditorGUI.BeginChangeCheck();
             actor.Id = EditorGUILayout.TextField(new GUIContent("Id", "Unique actor id."), actor.Id);
             changed |= DrawActorNameSection(actor);
-            actor.Size = EditorGUILayout.Vector2Field(new GUIContent("Canvas Size", "Actor canvas size. Its center is the main pivot point."), actor.Size);
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.LabelField(new GUIContent("Canvas Size", "Actor canvas size. Its center is the main pivot point."), GUILayout.Width(76f));
+            float previousLabelWidth = EditorGUIUtility.labelWidth;
+            EditorGUIUtility.labelWidth = compactNumericLabelWidth;
+            Vector2 actorSize = actor.Size;
+            actorSize.x = EditorGUILayout.FloatField(new GUIContent("X", "Canvas width."), actorSize.x);
+            actorSize.y = EditorGUILayout.FloatField(new GUIContent("Y", "Canvas height."), actorSize.y);
+            actor.Size = actorSize;
+            EditorGUIUtility.labelWidth = previousLabelWidth;
+            EditorGUILayout.EndHorizontal();
             if (EditorGUI.EndChangeCheck()) changed = true;
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.LabelField(new GUIContent("Icon Path", "Icon path used by conversation resources."), GUILayout.Width(iconPathLabelWidth));
@@ -411,10 +421,11 @@ namespace ConversationEngine.EditorActor.Panel
                 EditorGUI.BeginChangeCheck();
                 pivotPoint.Name = EditorGUILayout.TextField(new GUIContent("Name", "Pivot descriptive name."), pivotPoint.Name);
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField(new GUIContent("X", "Horizontal local pivot position."), GUILayout.Width(14f));
-                pivotPoint.X = EditorGUILayout.FloatField(pivotPoint.X);
-                EditorGUILayout.LabelField(new GUIContent("Y", "Vertical local pivot position."), GUILayout.Width(14f));
-                pivotPoint.Y = EditorGUILayout.FloatField(pivotPoint.Y);
+                float previousLabelWidth = EditorGUIUtility.labelWidth;
+                EditorGUIUtility.labelWidth = compactNumericLabelWidth;
+                pivotPoint.X = EditorGUILayout.FloatField(new GUIContent("X", "Horizontal local pivot position."), pivotPoint.X);
+                pivotPoint.Y = EditorGUILayout.FloatField(new GUIContent("Y", "Vertical local pivot position."), pivotPoint.Y);
+                EditorGUIUtility.labelWidth = previousLabelWidth;
                 EditorGUILayout.EndHorizontal();
                 if (EditorGUI.EndChangeCheck()) changed = true;
                 EditorGUILayout.EndVertical();
