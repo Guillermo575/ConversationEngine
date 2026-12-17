@@ -304,6 +304,7 @@ namespace ConversationEngine.ConversationEditor.Panel
                             RegisterUndoState("Set Actor Path");
                             actor.Path = changedPath;
                             actor.GUID = actorPathGuid;
+                            ConversationEditorHelpers.ApplyActorMetadataFromAsset(actor, conversationEditorCore.currentFilePath, actor.GUID, actor.Path);
                             MarkDirty();
                         }
                     }

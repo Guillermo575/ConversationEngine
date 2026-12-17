@@ -27,6 +27,17 @@
           "x": 0.0,
           "y": 0.0
         }
+      },
+      {
+        "Id": "Actor2",
+        "Path": "Assets/Resources/Actor2/Actor2.prefab",
+        "GUID": "50426ddcb51b50846be997313d5d58b5",
+        "IconPath": "Assets/Resources/Actor2/Actor2.png",
+        "IconPathGUID": "bf196717802781f44a68956fdf47ba2f",
+        "Size": {
+          "x": 0.0,
+          "y": 0.0
+        }
       }
     ]
   },

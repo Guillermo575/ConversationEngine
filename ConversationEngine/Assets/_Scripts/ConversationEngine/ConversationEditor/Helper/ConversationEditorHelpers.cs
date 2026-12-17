@@ -418,6 +418,96 @@ namespace ConversationEngine.ConversationEditor.Helper
                     return false;
             }
         }
+        public static int ApplyActorMetadataFromAsset(Actor targetActor, string conversationFilePath, string actorGuid, string actorPath)
+        {
+            if (targetActor == null) return 0;
+            if (!TryResolveResourceAssetPath(conversationFilePath, actorGuid, actorPath, out string resolvedActorPath, out bool _)) return 0;
+            string extension = Path.GetExtension(resolvedActorPath).ToLowerInvariant();
+            switch (extension)
+            {
+                case ".actor":
+                    return ApplyActorMetadataFromActorFile(targetActor, resolvedActorPath);
+                case ".prefab":
+                    return ApplyActorMetadataFromPrefab(targetActor, resolvedActorPath);
+                default:
+                    return 0;
+            }
+        }
+        private static int ApplyActorMetadataFromActorFile(Actor targetActor, string actorAssetPath)
+        {
+            if (targetActor == null || string.IsNullOrWhiteSpace(actorAssetPath)) return 0;
+            TextAsset actorTextAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(actorAssetPath);
+            if (actorTextAsset == null) return 0;
+            string jsonContent = actorTextAsset.text;
+            if (string.IsNullOrWhiteSpace(jsonContent)) return 0;
+            Actor actorData = JsonUtility.FromJson<Actor>(jsonContent);
+            if (actorData == null) return 0;
+            int updatedFields = 0;
+            updatedFields += ApplyNonEmptyValue(ref targetActor.Id, actorData.Id);
+            string importedIconPath = actorData.IconPath ?? "";
+            string importedIconGuid = actorData.IconPathGUID ?? "";
+            if (TryResolveResourceAssetPath(actorAssetPath, importedIconGuid, importedIconPath, out string resolvedIconPath, out bool _))
+            {
+                importedIconPath = resolvedIconPath;
+                if (string.IsNullOrWhiteSpace(importedIconGuid)) importedIconGuid = AssetDatabase.AssetPathToGUID(resolvedIconPath);
+            }
+            else if (!string.IsNullOrWhiteSpace(importedIconPath) && importedIconPath.StartsWith("Assets/"))
+            {
+                if (string.IsNullOrWhiteSpace(importedIconGuid)) importedIconGuid = AssetDatabase.AssetPathToGUID(importedIconPath);
+            }
+            updatedFields += ApplyNonEmptyValue(ref targetActor.IconPath, importedIconPath);
+            updatedFields += ApplyNonEmptyValue(ref targetActor.IconPathGUID, importedIconGuid);
+            return updatedFields;
+        }
+        private static int ApplyActorMetadataFromPrefab(Actor targetActor, string prefabAssetPath)
+        {
+            if (targetActor == null || string.IsNullOrWhiteSpace(prefabAssetPath)) return 0;
+            GameObject prefabRoot = AssetDatabase.LoadAssetAtPath<GameObject>(prefabAssetPath);
+            if (prefabRoot == null) return 0;
+            Component actorDataComponent = prefabRoot.GetComponent("ActorData");
+            if (actorDataComponent == null) return 0;
+            int updatedFields = 0;
+            string actorId = GetStringFieldValue(actorDataComponent, "Id");
+            updatedFields += ApplyNonEmptyValue(ref targetActor.Id, actorId);
+            string iconPath = "";
+            string iconPathGuid = "";
+            Sprite iconSprite = GetObjectFieldValue<Sprite>(actorDataComponent, "IconObject");
+            if (iconSprite != null)
+            {
+                string spritePath = AssetDatabase.GetAssetPath(iconSprite);
+                if (!string.IsNullOrWhiteSpace(spritePath))
+                {
+                    iconPath = spritePath;
+                    iconPathGuid = AssetDatabase.AssetPathToGUID(spritePath);
+                }
+            }
+            updatedFields += ApplyNonEmptyValue(ref targetActor.IconPath, iconPath);
+            updatedFields += ApplyNonEmptyValue(ref targetActor.IconPathGUID, iconPathGuid);
+            return updatedFields;
+        }
+        private static string GetStringFieldValue(Component sourceComponent, string fieldName)
+        {
+            if (sourceComponent == null || string.IsNullOrWhiteSpace(fieldName)) return "";
+            SerializedObject serializedObject = new SerializedObject(sourceComponent);
+            SerializedProperty fieldProperty = serializedObject.FindProperty(fieldName);
+            if (fieldProperty == null || fieldProperty.propertyType != SerializedPropertyType.String) return "";
+            return fieldProperty.stringValue ?? "";
+        }
+        private static T GetObjectFieldValue<T>(Component sourceComponent, string fieldName) where T : UnityEngine.Object
+        {
+            if (sourceComponent == null || string.IsNullOrWhiteSpace(fieldName)) return null;
+            SerializedObject serializedObject = new SerializedObject(sourceComponent);
+            SerializedProperty fieldProperty = serializedObject.FindProperty(fieldName);
+            if (fieldProperty == null || fieldProperty.propertyType != SerializedPropertyType.ObjectReference) return null;
+            return fieldProperty.objectReferenceValue as T;
+        }
+        private static int ApplyNonEmptyValue(ref string targetField, string sourceValue)
+        {
+            if (string.IsNullOrWhiteSpace(sourceValue)) return 0;
+            if (string.Equals(targetField, sourceValue)) return 0;
+            targetField = sourceValue;
+            return 1;
+        }
         private static bool TryGetPathRelativeToConversation(string conversationFilePath, string resolvedAssetPath, out string relativePath)
         {
             relativePath = "";
