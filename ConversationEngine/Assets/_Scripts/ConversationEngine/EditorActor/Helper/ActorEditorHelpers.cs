@@ -132,6 +132,33 @@ namespace ConversationEngine.EditorActor.Helper
             }
             return effectivePivots;
         }
+        public static int GetNextAvailablePivotId(Actor actor)
+        {
+            if (actor?.BodyParts == null) return 1;
+            int maxPivotId = 0;
+            foreach (var bodyPart in actor.BodyParts)
+            {
+                if (bodyPart?.PivotPoints != null)
+                {
+                    foreach (var pivotPoint in bodyPart.PivotPoints)
+                    {
+                        if (pivotPoint == null) continue;
+                        if (pivotPoint.Id > maxPivotId) maxPivotId = pivotPoint.Id;
+                    }
+                }
+                if (bodyPart?.NestedResources == null) continue;
+                foreach (var nestedResource in bodyPart.NestedResources)
+                {
+                    if (nestedResource?.PivotPoints == null) continue;
+                    foreach (var pivotPoint in nestedResource.PivotPoints)
+                    {
+                        if (pivotPoint == null) continue;
+                        if (pivotPoint.Id > maxPivotId) maxPivotId = pivotPoint.Id;
+                    }
+                }
+            }
+            return Mathf.Max(1, maxPivotId + 1);
+        }
         #endregion
 
         #region Path Utilities

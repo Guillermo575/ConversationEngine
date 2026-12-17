@@ -362,20 +362,20 @@ namespace ConversationEngine.EditorActor.Panel
                 changed = true;
             }
             EditorGUILayout.Space(4f);
-            changed |= DrawPivotPointList(bodyPart.PivotPoints, "BodyPart PivotPoints", "Add Pivot", "Base pivots for this body part.");
+            changed |= DrawPivotPointList(bodyPart.PivotPoints, "BodyPart PivotPoints", "Add Pivot", "Base pivots for this body part.", actor, true);
             EditorGUILayout.Space(4f);
             changed |= DrawNestedResources(bodyPart, actorAssetPath, onPreviewResourceRequested);
             EditorGUILayout.EndVertical();
             return changed;
         }
-        private bool DrawPivotPointList(List<PivotPoint> pivotPoints, string title, string addButtonText, string tooltip)
+        private bool DrawPivotPointList(List<PivotPoint> pivotPoints, string title, string addButtonText, string tooltip, Actor actor = null, bool useActorWideUniqueId = false)
         {
             bool changed = false;
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.LabelField(new GUIContent(title, tooltip), EditorStyles.miniBoldLabel);
             if (DrawAddButton(addButtonText))
             {
-                int nextId = pivotPoints.Count == 0 ? 1 : pivotPoints.Max(x => x.Id) + 1;
+                int nextId = useActorWideUniqueId ? ActorEditorHelpers.GetNextAvailablePivotId(actor) : (pivotPoints.Count == 0 ? 1 : pivotPoints.Max(x => x.Id) + 1);
                 pivotPoints.Add(new PivotPoint { Id = nextId, Name = "pivot_" + nextId, X = 0f, Y = 0f });
                 changed = true;
             }
