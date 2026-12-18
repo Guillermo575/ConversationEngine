@@ -13,7 +13,15 @@
         "Id": "It_End",
         "Path": "Assets/Resources/Background/It_End.png",
         "GUID": "cac17a6bb3a3b0e428c147b7f280048e",
-        "ImageType": "Background"
+        "ImageType": "ImageTitle"
+      }
+    ],
+    "AudioBackgrounds": [
+      {
+        "Id": "BGM_castle",
+        "Path": "Assets/Resources/Audio/BGM_castle.mp3",
+        "GUID": "285f87e4b7c388e4d86d36d63b70bf6d",
+        "AudioType": "BackgroundMusic"
       }
     ],
     "Actors": [
@@ -95,7 +103,7 @@
         "Text": "Many years ago, in a distant land, an old kingdom stood against the shadows.",
         "EditorPosition": {
           "x": 492.72720336914063,
-          "y": 942.982421875
+          "y": 941.5538330078125
         },
         "EditorSize": {
           "x": 200.0,
@@ -411,8 +419,8 @@
     "IsResourcePanelHidden": false,
     "IsReadOnly": false,
     "CameraPosition": {
-      "x": 287.03857421875,
-      "y": -542.347412109375
+      "x": 198.14315795898438,
+      "y": -680.61212158203125
     }
   }
 }
