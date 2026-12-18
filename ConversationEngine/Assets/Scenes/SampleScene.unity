@@ -603,6 +603,8 @@ MonoBehaviour:
   imageLibrary:
   - Id: bg_tavern
     SpriteObject: {fileID: 21300000, guid: a3b78c8f7d403b94e848cf6c6b41ad00, type: 3}
+  fadeDurationIn: 1
+  fadeDurationOut: 0.1
 --- !u!114 &313888039
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1054,6 +1056,8 @@ MonoBehaviour:
   imageLibrary:
   - Id: It_End
     SpriteObject: {fileID: 21300000, guid: cac17a6bb3a3b0e428c147b7f280048e, type: 3}
+  fadeDurationIn: 0.5
+  fadeDurationOut: 0.5
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
