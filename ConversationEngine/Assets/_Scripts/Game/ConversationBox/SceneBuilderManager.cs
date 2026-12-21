@@ -110,7 +110,7 @@ namespace Game.ConversationBox
         }
         #endregion
 
-        #region General Methods
+        #region Resource Setup
         private void EnsureResourceObjects()
         {
             audioLibrary = EnsureComponentChild<SoundLibrary>(audioLibrary, "AudioLibrary");
@@ -123,18 +123,12 @@ namespace Game.ConversationBox
         }
         private void SetResourceObjectsSiblingOrder()
         {
-            SetSiblingIndex(audioLibrary == null ? null : audioLibrary.transform, 0);
-            SetSiblingIndex(imageBackgroundManager == null ? null : imageBackgroundManager.transform, 1);
-            SetSiblingIndex(backImage == null ? null : backImage.transform, 2);
-            SetSiblingIndex(actorManager == null ? null : actorManager.transform, 3);
-            SetSiblingIndex(frontImage == null ? null : frontImage.transform, 4);
-            SetSiblingIndex(imageTitleManager == null ? null : imageTitleManager.transform, 5);
-        }
-        private void SetSiblingIndex(Transform target, int index)
-        {
-            if (target == null) return;
-            if (target.parent != transform) target.SetParent(transform, false);
-            target.SetSiblingIndex(index);
+            SceneBuilderHelper.SetSiblingIndex(transform, audioLibrary == null ? null : audioLibrary.transform, 0);
+            SceneBuilderHelper.SetSiblingIndex(transform, imageBackgroundManager == null ? null : imageBackgroundManager.transform, 1);
+            SceneBuilderHelper.SetSiblingIndex(transform, backImage == null ? null : backImage.transform, 2);
+            SceneBuilderHelper.SetSiblingIndex(transform, actorManager == null ? null : actorManager.transform, 3);
+            SceneBuilderHelper.SetSiblingIndex(transform, frontImage == null ? null : frontImage.transform, 4);
+            SceneBuilderHelper.SetSiblingIndex(transform, imageTitleManager == null ? null : imageTitleManager.transform, 5);
         }
         private T EnsureComponentChild<T>(T currentComponent, string objectName) where T : Component
         {
@@ -166,11 +160,11 @@ namespace Game.ConversationBox
         }
         private GameObject CreateChildObject(string objectName)
         {
-            GameObject childObject = new GameObject(objectName);
-            childObject.transform.SetParent(transform, false);
-            if (transform is RectTransform && childObject.GetComponent<RectTransform>() == null) childObject.AddComponent<RectTransform>();
-            return childObject;
+            return SceneBuilderHelper.CreateChildObject(transform, objectName);
         }
+        #endregion
+
+        #region Resource Loading
         private void LoadResourceManager(ResourceManager resourceManager)
         {
             if (resourceManager == null) return;
@@ -195,8 +189,8 @@ namespace Game.ConversationBox
         {
             List<ImageLibraryEntry> backgroundEntries = new List<ImageLibraryEntry>();
             List<ImageLibraryEntry> titleEntries = new List<ImageLibraryEntry>();
-            ClearChildren(backImage == null ? null : backImage.transform);
-            ClearChildren(frontImage == null ? null : frontImage.transform);
+            SceneBuilderHelper.ClearChildren(backImage == null ? null : backImage.transform);
+            SceneBuilderHelper.ClearChildren(frontImage == null ? null : frontImage.transform);
             List<SceneBackground> resources = sceneBackgrounds == null ? new List<SceneBackground>() : sceneBackgrounds.Where(x => x != null).ToList();
             for (int i = 0; i < resources.Count; i++)
             {
@@ -234,7 +228,7 @@ namespace Game.ConversationBox
         private void LoadActorResources(List<Actor> actors)
         {
             if (actorManager == null) return;
-            ClearChildren(actorManager.transform);
+            SceneBuilderHelper.ClearChildren(actorManager.transform);
             List<ActorData> actorDataCollection = new List<ActorData>();
             List<Actor> resources = actors == null ? new List<Actor>() : actors.Where(x => x != null).ToList();
             for (int i = 0; i < resources.Count; i++)
@@ -245,7 +239,7 @@ namespace Game.ConversationBox
                 if (actorObject.transform.parent != actorManager.transform) actorObject.transform.SetParent(actorManager.transform, false);
                 actorObject.transform.SetSiblingIndex(i);
                 actorObject.SetActive(false);
-                PlaceActorForPreview(actorObject, i, resources.Count);
+                SceneBuilderHelper.PlaceActorForPreview(actorObject, i, resources.Count);
                 ActorData actorDataComponent = actorObject.GetComponent<ActorData>();
                 if (actorDataComponent == null) actorDataComponent = actorObject.AddComponent<ActorData>();
                 if (actorDataComponent != null)
@@ -259,10 +253,13 @@ namespace Game.ConversationBox
             }
             actorManager.actorData = actorDataCollection.ToArray();
         }
+        #endregion
+
+        #region Actor Resource Build
         private GameObject CreateActorResourceObject(Actor actorResource)
         {
             if (actorResource == null) return null;
-            string extension = ResolveResourceExtension(actorResource.GUID, actorResource.Path);
+            string extension = SceneBuilderHelper.ResolveResourceExtension(actorResource.GUID, actorResource.Path);
             switch (extension)
             {
                 case ".prefab":
@@ -328,7 +325,7 @@ namespace Game.ConversationBox
         }
         private GameObject CreatePrefabFromResource(string guid, string path, Transform parent, string objectName)
         {
-            if (!string.Equals(ResolveResourceExtension(guid, path), ".prefab", StringComparison.OrdinalIgnoreCase)) return null;
+            if (!string.Equals(SceneBuilderHelper.ResolveResourceExtension(guid, path), ".prefab", StringComparison.OrdinalIgnoreCase)) return null;
             UnityEngine.Object prefabObject = ResolveResourceObject(guid, path);
             GameObject prefab = prefabObject as GameObject;
             if (prefab == null) return null;
@@ -336,12 +333,9 @@ namespace Game.ConversationBox
             instance.name = objectName;
             return instance;
         }
-        private string ResolveResourceExtension(string guid, string path)
-        {
-            string resolvedPath = ResolveAssetPath(guid, path);
-            if (string.IsNullOrWhiteSpace(resolvedPath)) return "";
-            return Path.GetExtension(resolvedPath).ToLowerInvariant();
-        }
+        #endregion
+
+        #region Resource Resolution
         private Sprite ResolveResourceSprite(string guid, string path)
         {
 #if UNITY_EDITOR
@@ -368,7 +362,7 @@ namespace Game.ConversationBox
 #if UNITY_EDITOR
         private Sprite ResolveEditorSprite(string guid, string path)
         {
-            string resolvedPath = ResolveAssetPath(guid, path);
+            string resolvedPath = SceneBuilderHelper.ResolveAssetPath(guid, path);
             if (string.IsNullOrWhiteSpace(resolvedPath)) return null;
             Sprite spriteAsset = AssetDatabase.LoadAssetAtPath<Sprite>(resolvedPath);
             if (spriteAsset != null) return spriteAsset;
@@ -381,7 +375,7 @@ namespace Game.ConversationBox
 #endif
         private UnityEngine.Object ResolveResourceObject(string guid, string path)
         {
-            string resolvedPath = ResolveAssetPath(guid, path);
+            string resolvedPath = SceneBuilderHelper.ResolveAssetPath(guid, path);
 #if UNITY_EDITOR
             if (!string.IsNullOrWhiteSpace(resolvedPath))
             {
@@ -389,85 +383,20 @@ namespace Game.ConversationBox
                 if (editorAsset != null) return editorAsset;
             }
 #endif
-            string resourcesPath = ToResourcesPath(resolvedPath);
+            string resourcesPath = SceneBuilderHelper.ToResourcesPath(resolvedPath);
             if (!string.IsNullOrWhiteSpace(resourcesPath))
             {
                 UnityEngine.Object resourceAsset = Resources.Load(resourcesPath);
                 if (resourceAsset != null) return resourceAsset;
             }
-            string fallbackPath = ToResourcesPath(path);
+            string fallbackPath = SceneBuilderHelper.ToResourcesPath(path);
             if (!string.IsNullOrWhiteSpace(fallbackPath)) return Resources.Load(fallbackPath);
             return null;
         }
-        private string ResolveAssetPath(string guid, string path)
-        {
-#if UNITY_EDITOR
-            if (!string.IsNullOrWhiteSpace(guid))
-            {
-                string pathByGuid = AssetDatabase.GUIDToAssetPath(guid);
-                if (!string.IsNullOrWhiteSpace(pathByGuid)) return NormalizePath(pathByGuid);
-            }
-#endif
-            return NormalizePath(path);
-        }
-        private string NormalizePath(string path)
-        {
-            if (string.IsNullOrWhiteSpace(path)) return "";
-            return path.Replace('\\', '/').Trim();
-        }
-        private string ToResourcesPath(string fullPath)
-        {
-            string normalizedPath = NormalizePath(fullPath);
-            if (string.IsNullOrWhiteSpace(normalizedPath)) return "";
-            int resourcesIndex = normalizedPath.IndexOf("/Resources/", StringComparison.OrdinalIgnoreCase);
-            if (resourcesIndex >= 0)
-            {
-                int startIndex = resourcesIndex + "/Resources/".Length;
-                if (startIndex >= normalizedPath.Length) return "";
-                normalizedPath = normalizedPath.Substring(startIndex);
-            }
-            string extension = Path.GetExtension(normalizedPath);
-            if (!string.IsNullOrWhiteSpace(extension)) normalizedPath = normalizedPath.Substring(0, normalizedPath.Length - extension.Length);
-            return normalizedPath;
-        }
-        private GameObject CreateChildObject(Transform parent, string objectName)
-        {
-            if (parent == null) return null;
-            GameObject childObject = new GameObject(objectName);
-            childObject.transform.SetParent(parent, false);
-            if (parent is RectTransform && childObject.GetComponent<RectTransform>() == null) childObject.AddComponent<RectTransform>();
-            return childObject;
-        }
-        private void ClearChildren(Transform parent)
-        {
-            if (parent == null) return;
-            for (int i = parent.childCount - 1; i >= 0; i--)
-            {
-                Transform child = parent.GetChild(i);
-                if (child == null) continue;
-                Destroy(child.gameObject);
-            }
-        }
-        private void PlaceActorForPreview(GameObject actorObject, int index, int totalCount)
-        {
-            if (actorObject == null) return;
-            float spacing = 320f;
-            int row = index / 4;
-            int column = index % 4;
-            float centeredColumn = column - 1.5f;
-            float x = centeredColumn * spacing;
-            float y = -row * 220f;
-            RectTransform rectTransform = actorObject.transform as RectTransform;
-            if (rectTransform != null)
-            {
-                rectTransform.anchorMin = new Vector2(0.5f, 0f);
-                rectTransform.anchorMax = new Vector2(0.5f, 0f);
-                rectTransform.pivot = new Vector2(0.5f, 0f);
-                rectTransform.anchoredPosition = new Vector2(x, y);
-                return;
-            }
-            actorObject.transform.localPosition = new Vector3(x * 0.01f, row * 0.01f, 0f);
-        }
+        private GameObject CreateChildObject(Transform parent, string objectName) => SceneBuilderHelper.CreateChildObject(parent, objectName);
+        #endregion
+
+        #region Conversation Graph Load
         public void LoadConversation(ConversationManager conversationManager)
         {
             if (conversationManager == null || conversationManager.Nodes == null) return;
@@ -512,7 +441,7 @@ namespace Game.ConversationBox
         }
         #endregion
 
-        #region Conversation Processing Methods
+        #region Node Runtime Flow
         public void ProcessNode(ConversationNode CursorNode)
         {
             TypingOptions = false;
@@ -561,7 +490,7 @@ namespace Game.ConversationBox
         }
         #endregion
 
-        #region Options Processing Methods
+        #region Option Runtime UI
         public void LoadOptions(List<ConversationOption> lstOptions)
         {
             ClearOptions();
