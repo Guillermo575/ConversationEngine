@@ -24,6 +24,17 @@ namespace ConversationEngine.SceneBuilder
                 SetActorTalkingState(activeActors[i], false);
             }
         }
+        public void StopTalkingActor(string actorId)
+        {
+            //ActorData actor = FindActorById(actorId);
+            //if (actor == null) return;
+            //SetActorTalkingState(actor, false);
+            if (actorData == null) return;
+            for (int i = 0; i < actorData.Length; i++)
+            {
+                SetActorTalkingState(actorData[i], false);
+            }
+        }
         private void SetActorTalkingState(ActorData actor, bool isTalking)
         {
             if (actor == null) return;

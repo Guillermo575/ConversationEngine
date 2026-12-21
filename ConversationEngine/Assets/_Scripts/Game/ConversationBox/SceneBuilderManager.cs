@@ -66,6 +66,7 @@ namespace Game.ConversationBox
             {
                 if (textContainer.IsTextFinished)
                 {
+                    if (actorManager != null && CursorNode != null) actorManager.StopTalkingActor(CursorNode.SpeakerActorId);
                     if (CursorNode.Options != null && CursorNode.Options.Count > 0)
                     {
                         if (!TypingOptions)
