@@ -149,13 +149,14 @@
           "x": 200.0,
           "y": 100.0
         },
-        "SpeakerActorId": "actor_1",
+        "SpeakerActorId": "Actor1",
         "NextNodeId": 5,
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
-        "DefaultBranchNodeId": 0
+        "DefaultBranchNodeId": 0,
+        "Title": "[@Actor]"
       },
       {
         "Id": 5,
@@ -169,13 +170,14 @@
           "x": 200.0,
           "y": 100.0
         },
-        "SpeakerActorId": "actor_2",
+        "SpeakerActorId": "Actor2",
         "NextNodeId": 6,
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
-        "DefaultBranchNodeId": 0
+        "DefaultBranchNodeId": 0,
+        "Title": "[@Actor]"
       },
       {
         "Id": 6,
@@ -189,20 +191,21 @@
           "x": 200.0,
           "y": 100.0
         },
-        "SpeakerActorId": "actor_2",
+        "SpeakerActorId": "Actor2",
         "NextNodeId": 7,
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
-        "DefaultBranchNodeId": 0
+        "DefaultBranchNodeId": 0,
+        "Title": "[@Actor]"
       },
       {
         "Id": 7,
         "NodeType": "Dialogue",
         "Text": "What do you want to do?",
         "EditorPosition": {
-          "x": 622.02862548828125,
+          "x": 619.6756591796875,
           "y": 1647.800048828125
         },
         "EditorSize": {
@@ -290,13 +293,14 @@
           "x": 200.76919555664063,
           "y": 109.23079681396484
         },
-        "SpeakerActorId": "actor_2",
+        "SpeakerActorId": "Actor2",
         "NextNodeId": 11,
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
-        "DefaultBranchNodeId": 0
+        "DefaultBranchNodeId": 0,
+        "Title": "[@Actor]"
       },
       {
         "Id": 9,
@@ -310,13 +314,14 @@
           "x": 200.0,
           "y": 100.0
         },
-        "SpeakerActorId": "actor_2",
+        "SpeakerActorId": "Actor2",
         "NextNodeId": 11,
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
-        "DefaultBranchNodeId": 0
+        "DefaultBranchNodeId": 0,
+        "Title": "[@Actor]"
       },
       {
         "Id": 10,
@@ -419,8 +424,8 @@
     "IsResourcePanelHidden": false,
     "IsReadOnly": false,
     "CameraPosition": {
-      "x": 198.14315795898438,
-      "y": -680.61212158203125
+      "x": 181.52546691894531,
+      "y": -524.48968505859375
     }
   }
 }

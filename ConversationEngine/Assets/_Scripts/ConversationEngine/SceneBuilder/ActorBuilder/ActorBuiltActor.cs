@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 namespace ConversationEngine.SceneBuilder.ActorBuilder
@@ -7,8 +8,16 @@ namespace ConversationEngine.SceneBuilder.ActorBuilder
     {
         #region Runtime Data
         [SerializeField] private List<ActorBuiltBodyPart> bodyParts = new List<ActorBuiltBodyPart>();
+        [SerializeField] private List<Animator> animationControllers = new List<Animator>();
         private readonly Dictionary<int, ActorBuiltBodyPart> bodyPartById = new Dictionary<int, ActorBuiltBodyPart>();
         private readonly Dictionary<int, ActorBuiltPivotPoint> pivotById = new Dictionary<int, ActorBuiltPivotPoint>();
+        #endregion
+
+        #region Unity Methods
+        private void Awake()
+        {
+            CacheAnimationControllers();
+        }
         #endregion
 
         #region Setup
@@ -41,6 +50,24 @@ namespace ConversationEngine.SceneBuilder.ActorBuilder
                 if (pivot == null) continue;
                 if (pivotById.ContainsKey(pivot.PivotId)) continue;
                 pivotById[pivot.PivotId] = pivot;
+            }
+        }
+        #endregion
+
+        #region Animation Flow
+        public void CacheAnimationControllers()
+        {
+            animationControllers = GetComponentsInChildren<Animator>(true).Where(x => x != null && x.runtimeAnimatorController != null).ToList();
+        }
+        public void SetIsTalking(bool isTalking)
+        {
+            if (animationControllers == null || animationControllers.Count == 0 || animationControllers.Any(x => x == null)) CacheAnimationControllers();
+            List<Animator> activeControllers = animationControllers.Where(x => x != null && x.gameObject.activeInHierarchy).ToList();
+            for (int i = 0; i < activeControllers.Count; i++)
+            {
+                Animator animator = activeControllers[i];
+                if (!animator.parameters.Any(x => x.type == AnimatorControllerParameterType.Bool && x.name == "IsTalking")) continue;
+                animator.SetBool("IsTalking", isTalking);
             }
         }
         #endregion

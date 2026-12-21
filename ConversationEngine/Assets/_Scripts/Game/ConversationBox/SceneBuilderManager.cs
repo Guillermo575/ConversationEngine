@@ -448,6 +448,7 @@ namespace Game.ConversationBox
             pnlNext.SetActive(false);
             if (CursorNode == null) return;
             this.CursorNode = CursorNode;
+            if (actorManager != null) actorManager.UpdateTalkingActor(CursorNode.SpeakerActorId);
             switch (ConversationNodeUtility.ParseConversationNodeType(CursorNode.NodeType))
             {
                 case ConversationNodeType.Start: ProcessNode(CursorNode.NextNode); break;
