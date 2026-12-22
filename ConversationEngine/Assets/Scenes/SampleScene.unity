@@ -1700,6 +1700,12 @@ MonoBehaviour:
   actorData:
   - {fileID: 825524413}
   - {fileID: 1601516472}
+  AutomaticDistribution: 1
+  VerticalPositionY: 0
+  MaxActorsInScene: 3
+  DefaultTransitionDuration: 0.35
+  TransitionOffset: 180
+  HorizontalUsagePercent: 0.5
 --- !u!1 &1122366525
 GameObject:
   m_ObjectHideFlags: 0
@@ -2064,7 +2070,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1122366527}
   m_HandleRect: {fileID: 1122366526}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
