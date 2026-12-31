@@ -2,7 +2,8 @@
     "name": "ConversationEngine.SceneBuilder",
     "rootNamespace": "ConversationEngine.SceneBuilder",
     "references": [
-        "ConversationEngine.ConversationScheme"
+        "ConversationEngine.ConversationScheme",
+        "Unity.2D.Animation.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
