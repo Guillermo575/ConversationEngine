@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Unity.Plastic.Newtonsoft.Json;
 using Unity.Plastic.Newtonsoft.Json.Linq;
+using Unity.Plastic.Newtonsoft.Json.Serialization;
 using UnityEngine;
 namespace ConversationEngine.ConversationScheme
 {
@@ -10,6 +12,7 @@ namespace ConversationEngine.ConversationScheme
         #region Json Settings
         private static readonly JsonSerializerSettings conversationJsonSerializerSettings = new JsonSerializerSettings
         {
+            ContractResolver = new DeclarationOrderContractResolver(),
             Converters = new List<JsonConverter>
             {
                 new Vector2JsonConverter()
@@ -265,6 +268,25 @@ namespace ConversationEngine.ConversationScheme
                 float x = valueObject["x"] != null ? valueObject["x"].Value<float>() : 0f;
                 float y = valueObject["y"] != null ? valueObject["y"].Value<float>() : 0f;
                 return new Vector2(x, y);
+            }
+        }
+
+        private class DeclarationOrderContractResolver : DefaultContractResolver
+        {
+            protected override IList<JsonProperty> CreateProperties(System.Type type, MemberSerialization memberSerialization)
+            {
+                IList<JsonProperty> properties = base.CreateProperties(type, memberSerialization);
+                return properties.OrderBy(property => GetMemberMetadataToken(type, property)).ToList();
+            }
+
+            private int GetMemberMetadataToken(System.Type type, JsonProperty property)
+            {
+                if (string.IsNullOrWhiteSpace(property.UnderlyingName)) return int.MaxValue;
+                FieldInfo fieldInfo = type.GetField(property.UnderlyingName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                if (fieldInfo != null) return fieldInfo.MetadataToken;
+                PropertyInfo propertyInfo = type.GetProperty(property.UnderlyingName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                if (propertyInfo != null) return propertyInfo.MetadataToken;
+                return int.MaxValue;
             }
         }
         #endregion

@@ -4,60 +4,54 @@
   "ResourceManager": {
     "SceneBackgrounds": [
       {
-        "ImageType": "Background",
         "Id": "bg_tavern",
         "Path": "Assets/Resources/Background/bg_tavern.png",
-        "GUID": "a3b78c8f7d403b94e848cf6c6b41ad00"
+        "GUID": "a3b78c8f7d403b94e848cf6c6b41ad00",
+        "ImageType": "Background"
       },
       {
-        "ImageType": "ImageTitle",
         "Id": "It_End",
         "Path": "Assets/Resources/Background/It_End.png",
-        "GUID": "cac17a6bb3a3b0e428c147b7f280048e"
+        "GUID": "cac17a6bb3a3b0e428c147b7f280048e",
+        "ImageType": "ImageTitle"
       }
     ],
     "AudioBackgrounds": [
       {
-        "AudioType": "BackgroundMusic",
         "Id": "BGM_castle",
         "Path": "Assets/Resources/Audio/BGM_castle.mp3",
-        "GUID": "285f87e4b7c388e4d86d36d63b70bf6d"
+        "GUID": "285f87e4b7c388e4d86d36d63b70bf6d",
+        "AudioType": "BackgroundMusic"
       }
     ],
     "Actors": [
       {
+        "Id": "Actor1",
+        "Path": "Assets/Resources/Actor1/actor1.prefab",
+        "GUID": "3e4b662415ea48a44ac81727869eca05",
         "IconPath": "Assets/Resources/Actor1/actor1.png",
         "IconPathGUID": "2e8d71af4db20b24681f9f564e23418c",
         "Size": {
           "x": 0.0,
           "y": 0.0
-        },
-        "Id": "Actor1",
-        "Path": "Assets/Resources/Actor1/actor1.prefab",
-        "GUID": "3e4b662415ea48a44ac81727869eca05"
+        }
       },
       {
+        "Id": "Actor2",
+        "Path": "Assets/Resources/Actor2/Actor2.prefab",
+        "GUID": "50426ddcb51b50846be997313d5d58b5",
         "IconPath": "Assets/Resources/Actor2/Actor2.png",
         "IconPathGUID": "bf196717802781f44a68956fdf47ba2f",
         "Size": {
           "x": 0.0,
           "y": 0.0
-        },
-        "Id": "Actor2",
-        "Path": "Assets/Resources/Actor2/Actor2.prefab",
-        "GUID": "50426ddcb51b50846be997313d5d58b5"
+        }
       }
     ]
   },
   "ConversationManager": {
     "Nodes": [
       {
-        "NextNodeId": 2,
-        "conditionalBranch": {
-          "NextNodeIdTrue": 0,
-          "NextNodeIdFalse": 0
-        },
-        "DefaultBranchNodeId": 0,
         "Id": 1,
         "NodeType": "Start",
         "EditorPosition": {
@@ -67,9 +61,25 @@
         "EditorSize": {
           "x": 150.0,
           "y": 150.0
-        }
+        },
+        "NextNodeId": 2,
+        "conditionalBranch": {
+          "NextNodeIdTrue": 0,
+          "NextNodeIdFalse": 0
+        },
+        "DefaultBranchNodeId": 0
       },
       {
+        "Id": 2,
+        "NodeType": "Function",
+        "EditorPosition": {
+          "x": 520.5844,
+          "y": 721.9803
+        },
+        "EditorSize": {
+          "x": 180.0,
+          "y": 180.0
+        },
         "NextNodeId": 3,
         "Functions": [
           {
@@ -91,36 +101,9 @@
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
-        "DefaultBranchNodeId": 0,
-        "Id": 2,
-        "NodeType": "Function",
-        "EditorPosition": {
-          "x": 497.7272,
-          "y": 713.4089
-        },
-        "EditorSize": {
-          "x": 180.0,
-          "y": 180.0
-        }
+        "DefaultBranchNodeId": 0
       },
       {
-        "NextNodeId": 4,
-        "conditionalBranch": {
-          "NextNodeIdTrue": 0,
-          "NextNodeIdFalse": 0
-        },
-        "DefaultBranchNodeId": 0,
-        "Title": "Narrator",
-        "lstAlternateTitle": [
-          {
-            "language": "Italian",
-            "Text": "ADADAD"
-          },
-          {
-            "language": "French",
-            "Text": "dada"
-          }
-        ],
         "Id": 3,
         "NodeType": "Dialogue",
         "Text": "Many years ago, in a distant land, an old kingdom stood against the shadows.",
@@ -141,17 +124,26 @@
             "language": "English",
             "Text": "11231"
           }
-        ]
-      },
-      {
-        "SpeakerActorId": "Actor1",
-        "NextNodeId": 5,
+        ],
+        "NextNodeId": 4,
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
         "DefaultBranchNodeId": 0,
-        "Title": "[@Actor]",
+        "Title": "Narrator",
+        "lstAlternateTitle": [
+          {
+            "language": "Italian",
+            "Text": "ADADAD"
+          },
+          {
+            "language": "French",
+            "Text": "dada"
+          }
+        ]
+      },
+      {
         "Id": 4,
         "NodeType": "Dialogue",
         "Text": "Greetings, traveler. You look troubled. Is something wrong?",
@@ -162,17 +154,17 @@
         "EditorSize": {
           "x": 200.0,
           "y": 100.0
-        }
-      },
-      {
-        "SpeakerActorId": "Actor2",
-        "NextNodeId": 6,
+        },
+        "SpeakerActorId": "Actor1",
+        "NextNodeId": 5,
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
         "DefaultBranchNodeId": 0,
-        "Title": "[@Actor]",
+        "Title": "[@Actor]"
+      },
+      {
         "Id": 5,
         "NodeType": "Dialogue",
         "Text": "I come from the royal court. The princess was taken at dawn by raiders from Blackstone Keep.",
@@ -183,17 +175,17 @@
         "EditorSize": {
           "x": 200.0,
           "y": 100.0
-        }
-      },
-      {
+        },
         "SpeakerActorId": "Actor2",
-        "NextNodeId": 7,
+        "NextNodeId": 6,
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
         "DefaultBranchNodeId": 0,
-        "Title": "[@Actor]",
+        "Title": "[@Actor]"
+      },
+      {
         "Id": 6,
         "NodeType": "Dialogue",
         "Text": "Will you accept this mission and help us rescue her?",
@@ -204,77 +196,17 @@
         "EditorSize": {
           "x": 200.0,
           "y": 100.0
-        }
-      },
-      {
-        "NextNodeId": 0,
-        "Options": [
-          {
-            "NextNodeId": 8,
-            "HideOption": false,
-            "Id": 0,
-            "NodeType": "Option",
-            "Text": "Yes",
-            "EditorPosition": {
-              "x": 230.9499,
-              "y": 26.03723
-            },
-            "EditorSize": {
-              "x": 150.0,
-              "y": 40.76929
-            }
-          },
-          {
-            "NextNodeId": 9,
-            "HideOption": false,
-            "Id": 0,
-            "NodeType": "Option",
-            "Text": "Alright, but you will pay me double",
-            "EditorPosition": {
-              "x": 492.8951,
-              "y": -23.59608
-            },
-            "EditorSize": {
-              "x": 150.0,
-              "y": 60.0
-            }
-          },
-          {
-            "NextNodeId": 5,
-            "HideOption": false,
-            "Id": 0,
-            "NodeType": "Option",
-            "Text": "Can you repeat that again?",
-            "EditorPosition": {
-              "x": 237.3344,
-              "y": 133.6241
-            },
-            "EditorSize": {
-              "x": 150.0,
-              "y": 60.0
-            }
-          },
-          {
-            "NextNodeId": 10,
-            "HideOption": false,
-            "Id": 0,
-            "NodeType": "Option",
-            "Text": "No thanks",
-            "EditorPosition": {
-              "x": 171.7192,
-              "y": 274.883
-            },
-            "EditorSize": {
-              "x": 150.0,
-              "y": 60.0
-            }
-          }
-        ],
+        },
+        "SpeakerActorId": "Actor2",
+        "NextNodeId": 7,
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
         "DefaultBranchNodeId": 0,
+        "Title": "[@Actor]"
+      },
+      {
         "Id": 7,
         "NodeType": "Dialogue",
         "Text": "What do you want to do?",
@@ -285,17 +217,77 @@
         "EditorSize": {
           "x": 200.0,
           "y": 150.0
-        }
-      },
-      {
-        "SpeakerActorId": "Actor2",
-        "NextNodeId": 11,
+        },
+        "NextNodeId": 0,
+        "Options": [
+          {
+            "Id": 0,
+            "NodeType": "Option",
+            "Text": "Yes",
+            "EditorPosition": {
+              "x": 230.9499,
+              "y": 26.03723
+            },
+            "EditorSize": {
+              "x": 150.0,
+              "y": 40.76929
+            },
+            "NextNodeId": 8,
+            "HideOption": false
+          },
+          {
+            "Id": 0,
+            "NodeType": "Option",
+            "Text": "Alright, but you will pay me double",
+            "EditorPosition": {
+              "x": 492.8951,
+              "y": -23.59608
+            },
+            "EditorSize": {
+              "x": 150.0,
+              "y": 60.0
+            },
+            "NextNodeId": 9,
+            "HideOption": false
+          },
+          {
+            "Id": 0,
+            "NodeType": "Option",
+            "Text": "Can you repeat that again?",
+            "EditorPosition": {
+              "x": 237.3344,
+              "y": 133.6241
+            },
+            "EditorSize": {
+              "x": 150.0,
+              "y": 60.0
+            },
+            "NextNodeId": 5,
+            "HideOption": false
+          },
+          {
+            "Id": 0,
+            "NodeType": "Option",
+            "Text": "No thanks",
+            "EditorPosition": {
+              "x": 171.7192,
+              "y": 274.883
+            },
+            "EditorSize": {
+              "x": 150.0,
+              "y": 60.0
+            },
+            "NextNodeId": 10,
+            "HideOption": false
+          }
+        ],
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
-        "DefaultBranchNodeId": 0,
-        "Title": "[@Actor]",
+        "DefaultBranchNodeId": 0
+      },
+      {
         "Id": 8,
         "NodeType": "Dialogue",
         "Text": "Thank you, brave knight. We leave at first light.",
@@ -306,9 +298,7 @@
         "EditorSize": {
           "x": 200.7692,
           "y": 109.2308
-        }
-      },
-      {
+        },
         "SpeakerActorId": "Actor2",
         "NextNodeId": 11,
         "conditionalBranch": {
@@ -316,7 +306,9 @@
           "NextNodeIdFalse": 0
         },
         "DefaultBranchNodeId": 0,
-        "Title": "[@Actor]",
+        "Title": "[@Actor]"
+      },
+      {
         "Id": 9,
         "NodeType": "Dialogue",
         "Text": "I... understand. Very well. Deal.",
@@ -327,15 +319,17 @@
         "EditorSize": {
           "x": 200.0,
           "y": 100.0
-        }
-      },
-      {
-        "NextNodeId": 12,
+        },
+        "SpeakerActorId": "Actor2",
+        "NextNodeId": 11,
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
         "DefaultBranchNodeId": 0,
+        "Title": "[@Actor]"
+      },
+      {
         "Id": 10,
         "NodeType": "Dialogue",
         "Text": "Without a word, the knight turns around and walks away.",
@@ -346,15 +340,15 @@
         "EditorSize": {
           "x": 258.4615,
           "y": 93.84607
-        }
-      },
-      {
-        "NextNodeId": 13,
+        },
+        "NextNodeId": 12,
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
-        "DefaultBranchNodeId": 0,
+        "DefaultBranchNodeId": 0
+      },
+      {
         "Id": 11,
         "NodeType": "Dialogue",
         "Text": "At sunrise, they depart toward the hideout where the princess was taken.",
@@ -365,15 +359,15 @@
         "EditorSize": {
           "x": 200.0,
           "y": 100.0
-        }
-      },
-      {
-        "NextNodeId": 14,
+        },
+        "NextNodeId": 13,
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
-        "DefaultBranchNodeId": 0,
+        "DefaultBranchNodeId": 0
+      },
+      {
         "Id": 12,
         "NodeType": "Dialogue",
         "Text": "THE END",
@@ -384,15 +378,15 @@
         "EditorSize": {
           "x": 150.0,
           "y": 80.0
-        }
-      },
-      {
+        },
         "NextNodeId": 14,
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
-        "DefaultBranchNodeId": 0,
+        "DefaultBranchNodeId": 0
+      },
+      {
         "Id": 13,
         "NodeType": "Dialogue",
         "Text": "TO BE CONTINUED",
@@ -403,15 +397,15 @@
         "EditorSize": {
           "x": 150.0,
           "y": 80.0
-        }
-      },
-      {
-        "NextNodeId": 0,
+        },
+        "NextNodeId": 14,
         "conditionalBranch": {
           "NextNodeIdTrue": 0,
           "NextNodeIdFalse": 0
         },
-        "DefaultBranchNodeId": 0,
+        "DefaultBranchNodeId": 0
+      },
+      {
         "Id": 14,
         "NodeType": "End",
         "EditorPosition": {
@@ -421,7 +415,13 @@
         "EditorSize": {
           "x": 150.0,
           "y": 150.0
-        }
+        },
+        "NextNodeId": 0,
+        "conditionalBranch": {
+          "NextNodeIdTrue": 0,
+          "NextNodeIdFalse": 0
+        },
+        "DefaultBranchNodeId": 0
       }
     ]
   },
