@@ -20,7 +20,7 @@ namespace ConversationEngine.ConversationEditor.Setup
             string jsonContent = File.ReadAllText(ctx.assetPath);
             try
             {
-                var conversationData = JsonUtility.FromJson<ConversationData>(jsonContent);
+                var conversationData = ConversationNodeUtility.DeserializeConversationData(jsonContent);
                 if (conversationData != null && 
                     conversationData.ConversationManager != null && 
                     conversationData.ResourceManager != null)
@@ -52,7 +52,7 @@ namespace ConversationEngine.ConversationEditor.Setup
             try
             {
                 string jsonContent = File.ReadAllText(assetPath);
-                var conversationData = JsonUtility.FromJson<ConversationData>(jsonContent);
+                var conversationData = ConversationNodeUtility.DeserializeConversationData(jsonContent);
                 if (conversationData != null && 
                     conversationData.ConversationManager != null && 
                     conversationData.ResourceManager != null)

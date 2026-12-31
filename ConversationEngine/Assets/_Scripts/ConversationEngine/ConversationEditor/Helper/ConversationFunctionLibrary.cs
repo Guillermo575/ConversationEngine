@@ -26,6 +26,12 @@ namespace ConversationEngine.ConversationEditor.Helper
                     }
                 },
                 {
+                    "SetImageTitle", new Dictionary<string, string>
+                    {
+                        { "titleId", "Title image resource ID" }
+                    }
+                },
+                {
                     "FadeBackground", new Dictionary<string, string>
                     {
                         { "backgroundId", "Background resource ID" },
@@ -140,6 +146,13 @@ namespace ConversationEngine.ConversationEditor.Helper
                         { "animationName", "Animation name" }
                     }
                 },
+                {
+                    "SetActorMouthMovement", new Dictionary<string, string>
+                    {
+                        { "actorId", "Actor resource ID" },
+                        { "enabled", "Enable mouth movement (true/false)" }
+                    }
+                },
 
                 // Camera Control
                 {
@@ -169,6 +182,12 @@ namespace ConversationEngine.ConversationEditor.Helper
                     {
                         { "variableName", "Variable name" },
                         { "value", "Variable value" }
+                    }
+                },
+                {
+                    "GetVariable", new Dictionary<string, string>
+                    {
+                        { "variableName", "Variable name" }
                     }
                 },
                 {
@@ -398,7 +417,7 @@ namespace ConversationEngine.ConversationEditor.Helper
                 {
                     "Background & Scene", new List<string>
                     {
-                        "SetBackground", "FadeBackground", "ClearBackground"
+                        "SetBackground", "SetImageTitle", "FadeBackground", "ClearBackground"
                     }
                 },
                 {
@@ -411,7 +430,7 @@ namespace ConversationEngine.ConversationEditor.Helper
                     "Actor", new List<string>
                     {
                         "ShowActor", "HideActor", "MoveActor", "SetActorScale",
-                        "SetActorExpression", "PlayActorAnimation"
+                        "SetActorExpression", "PlayActorAnimation", "SetActorMouthMovement"
                     }
                 },
                 {
@@ -429,7 +448,7 @@ namespace ConversationEngine.ConversationEditor.Helper
                 {
                     "Variables", new List<string>
                     {
-                        "SetVariable", "IncrementVariable", "DecrementVariable"
+                        "SetVariable", "GetVariable", "IncrementVariable", "DecrementVariable"
                     }
                 },
                 {

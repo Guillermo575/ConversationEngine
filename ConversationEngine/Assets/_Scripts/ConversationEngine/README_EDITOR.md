@@ -31,6 +31,7 @@ Resource panel visibility can be toggled from the editor UI:
 - **Save As**: Save to a new .conversation file
 - **Inspector Preview**: Selecting a `.conversation` file in the Project window shows a read-only graph preview in the Inspector so the conversation can be examined without opening the editor
 - **Conversation Metadata Persistence**: `Title` and `Description` are saved in the `.conversation` JSON and reloaded automatically
+- **Function Parameters Persistence**: Function `Parameters` values are serialized and restored correctly when saving and reopening conversations
 
 ### Conversation Metadata
 - `Title` and `Description` can be edited from the left **Resources** panel.
@@ -68,6 +69,7 @@ Resource panel visibility can be toggled from the editor UI:
 - **Smart Connections**: Create connections via right-click menu, not Ctrl+click
 - **Color-Coded Nodes**: Each node type has a distinct color for easy identification
 - **Visual Feedback**: Nodes have thick black borders that turn golden when selected, white while dragging
+- **Play Mode Style Recovery**: Node style textures are automatically restored after leaving runtime to prevent gray fallback boxes
 - **Zoom-Aware Text**: Node text and headers scale with graph zoom
 - **Resizable Nodes**: Dialogue and option nodes can be resized by dragging invisible edge/corner resize zones around each node
 - **Grid Background**: Aligned grid for precise node placement

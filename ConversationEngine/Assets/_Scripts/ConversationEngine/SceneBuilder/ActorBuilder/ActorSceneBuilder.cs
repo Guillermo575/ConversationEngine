@@ -149,7 +149,7 @@ namespace ConversationEngine.SceneBuilder.ActorBuilder
                     AudioBackground soundEffect = actorData.SoundEffects[i];
                     if (soundEffect == null) continue;
                     UnityEngine.Object soundObject = ResolveObjectByGuid(soundEffect.GUID ?? "", soundEffect.Path ?? "", objectResolver);
-                    soundEntries.Add(new SoundLibraryEntry { Id = soundEffect.Id ?? "", SoundObject = soundObject });
+                    soundEntries.Add(new SoundLibraryEntry { Id = soundEffect.Id ?? "", SoundObject = soundObject, AudioType = soundEffect.AudioType ?? AudioChannelType.SoundEffect.ToString() });
                 }
             }
             soundLibrary.SetEntries(soundEntries);

@@ -7,6 +7,16 @@ namespace ConversationEngine.ConversationScheme
 {
     public static class ConversationNodeUtility
     {
+        #region Json Settings
+        private static readonly JsonSerializerSettings conversationJsonSerializerSettings = new JsonSerializerSettings
+        {
+            Converters = new List<JsonConverter>
+            {
+                new Vector2JsonConverter()
+            }
+        };
+        #endregion
+
         #region Id
         public static int GetNextAvailableId(List<Node> nodes)
         {
@@ -158,11 +168,44 @@ namespace ConversationEngine.ConversationScheme
         #region JSON Serialization Helper
         public static string SerializeWithoutEmptyValues(object obj)
         {
-            string json = JsonUtility.ToJson(obj, true);
+            if (obj == null) return string.Empty;
+            string json = JsonConvert.SerializeObject(obj, Formatting.Indented, conversationJsonSerializerSettings);
             if (string.IsNullOrEmpty(json)) return json;
             JToken rootToken = JToken.Parse(json);
             PruneEmptyValues(rootToken);
             return rootToken.ToString(Formatting.Indented);
+        }
+        public static ConversationData DeserializeConversationData(string json)
+        {
+            if (string.IsNullOrWhiteSpace(json)) return null;
+            ConversationData conversationData = null;
+            try
+            {
+                conversationData = JsonConvert.DeserializeObject<ConversationData>(json, conversationJsonSerializerSettings);
+            }
+            catch
+            {
+                conversationData = JsonUtility.FromJson<ConversationData>(json);
+            }
+            if (conversationData == null) return null;
+            if (conversationData.ResourceManager == null) conversationData.ResourceManager = new ResourceManager();
+            if (conversationData.ConversationManager == null) conversationData.ConversationManager = new ConversationManager();
+            if (conversationData.EditorSettings == null) conversationData.EditorSettings = new ConversationEditorSettings();
+            if (conversationData.ConversationManager.Nodes == null) conversationData.ConversationManager.Nodes = new List<ConversationNode>();
+            if (conversationData.ConversationManager.Observations == null) conversationData.ConversationManager.Observations = new List<ObservationNode>();
+            for (int i = 0; i < conversationData.ConversationManager.Nodes.Count; i++)
+            {
+                ConversationNode node = conversationData.ConversationManager.Nodes[i];
+                if (node == null) continue;
+                if (node.Functions == null) node.Functions = new List<ConversationFunction>();
+                for (int functionIndex = 0; functionIndex < node.Functions.Count; functionIndex++)
+                {
+                    ConversationFunction function = node.Functions[functionIndex];
+                    if (function == null) continue;
+                    if (function.Parameters == null) function.Parameters = new Dictionary<string, string>();
+                }
+            }
+            return conversationData;
         }
         private static bool PruneEmptyValues(JToken token)
         {
@@ -194,6 +237,34 @@ namespace ConversationEngine.ConversationScheme
                     return true;
                 default:
                     return false;
+            }
+        }
+
+        private class Vector2JsonConverter : JsonConverter
+        {
+            public override bool CanConvert(System.Type objectType)
+            {
+                return objectType == typeof(Vector2);
+            }
+
+            public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
+            {
+                Vector2 vector = (Vector2)value;
+                writer.WriteStartObject();
+                writer.WritePropertyName("x");
+                writer.WriteValue(vector.x);
+                writer.WritePropertyName("y");
+                writer.WriteValue(vector.y);
+                writer.WriteEndObject();
+            }
+
+            public override object ReadJson(JsonReader reader, System.Type objectType, object existingValue, JsonSerializer serializer)
+            {
+                if (reader.TokenType == JsonToken.Null) return Vector2.zero;
+                JObject valueObject = JObject.Load(reader);
+                float x = valueObject["x"] != null ? valueObject["x"].Value<float>() : 0f;
+                float y = valueObject["y"] != null ? valueObject["y"].Value<float>() : 0f;
+                return new Vector2(x, y);
             }
         }
         #endregion

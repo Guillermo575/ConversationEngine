@@ -23,6 +23,7 @@ namespace ConversationEngine.SceneBuilder
         private readonly List<ActorData> VisibleActors = new List<ActorData>();
         private readonly Dictionary<string, int> LastSpokenOrderByActorId = new Dictionary<string, int>();
         private readonly Dictionary<int, Coroutine> ActiveTransitionByInstance = new Dictionary<int, Coroutine>();
+        private readonly HashSet<string> NoMouthMovementActorIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private int SpokenOrderCounter = 0;
         #endregion
 
@@ -274,6 +275,7 @@ namespace ConversationEngine.SceneBuilder
         #region Talking Actor Management
         public void UpdateTalkingActor(string actorId)
         {
+            if (!IsActorMouthMovementEnabled(actorId)) return;
             ActorData targetActor = FindActorById(actorId);
             if (targetActor == null) return;
             RegisterActorSpeech(targetActor);
@@ -331,6 +333,21 @@ namespace ConversationEngine.SceneBuilder
             ActorBuiltActor builtActor = actor.GetComponent<ActorBuiltActor>();
             if (builtActor == null) return;
             builtActor.SetIsTalking(isTalking);
+        }
+        public void SetActorMouthMovement(string actorId, bool enabled)
+        {
+            if (string.IsNullOrWhiteSpace(actorId)) return;
+            if (enabled)
+            {
+                NoMouthMovementActorIds.Remove(actorId);
+                return;
+            }
+            NoMouthMovementActorIds.Add(actorId);
+        }
+        public bool IsActorMouthMovementEnabled(string actorId)
+        {
+            if (string.IsNullOrWhiteSpace(actorId)) return true;
+            return !NoMouthMovementActorIds.Contains(actorId);
         }
         #endregion
     }

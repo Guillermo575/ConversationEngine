@@ -711,6 +711,13 @@ MonoBehaviour:
   MainInput: {fileID: -944628639613478452, guid: c53291264261d014eb135244f26ed25a, type: 3}
   useDefaultLanguage: 0
   defaultLanguage: 0
+  MainAudioMixer: {fileID: 0}
+  BackgroundMusicGroup: {fileID: 0}
+  SoundEffectGroup: {fileID: 0}
+  VoiceGroup: {fileID: 0}
+  BackgroundMusicSource: {fileID: 0}
+  SoundEffectSource: {fileID: 0}
+  VoiceSource: {fileID: 0}
 --- !u!4 &482603169
 Transform:
   m_ObjectHideFlags: 0
@@ -1701,6 +1708,7 @@ MonoBehaviour:
   - {fileID: 825524413}
   - {fileID: 1601516472}
   AutomaticDistribution: 1
+  RealtimeLayoutPreview: 1
   VerticalPositionY: 0
   MaxActorsInScene: 3
   DefaultTransitionDuration: 0.35
@@ -2070,7 +2078,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1122366527}
   m_HandleRect: {fileID: 1122366526}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -2904,6 +2912,7 @@ MonoBehaviour:
   entries:
   - Id: BGM_Castle
     SoundObject: {fileID: 8300000, guid: 285f87e4b7c388e4d86d36d63b70bf6d, type: 3}
+    AudioType: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

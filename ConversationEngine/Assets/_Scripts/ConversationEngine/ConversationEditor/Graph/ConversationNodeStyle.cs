@@ -23,6 +23,7 @@ namespace ConversationEngine.ConversationEditor.Graph
             {
                 SingletonObject = new ConversationNodeStyle().CreateSingleton();
             }
+            SingletonObject.EnsureStylesInitialized();
             return SingletonObject;
         }
         #endregion
@@ -70,6 +71,24 @@ namespace ConversationEngine.ConversationEditor.Graph
         #endregion
 
         #region Initialize
+        private void EnsureStylesInitialized()
+        {
+            if (stylesInitialized && AreStylesValid()) return;
+            stylesInitialized = false;
+            InitializeStyles();
+        }
+
+        private bool AreStylesValid()
+        {
+            if (nodeStyle == null || nodeStyle.normal.background == null) return false;
+            if (startCircleTexture == null || endCircleTexture == null) return false;
+            if (optionNodeStyle == null || optionNodeStyle.normal.background == null) return false;
+            if (conditionalNodeStyle == null || conditionalNodeStyle.normal.background == null) return false;
+            if (functionNodeStyle == null || functionNodeStyle.normal.background == null) return false;
+            if (observationNodeStyle == null || observationNodeStyle.normal.background == null) return false;
+            return true;
+        }
+
         public void InitializeStyles()
         {
             if (stylesInitialized) return;
@@ -220,6 +239,7 @@ namespace ConversationEngine.ConversationEditor.Graph
 
         public GUIStyle GetNodeStyle(Node node, bool isSelected, bool isDragging)
         {
+            EnsureStylesInitialized();
             switch (ConversationNodeUtility.ParseConversationNodeType(node.NodeType))
             {
                 case ConversationNodeType.Start:

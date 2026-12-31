@@ -44,12 +44,15 @@ namespace Game.ConversationBox
         private ConversationNode CursorNode;
         private bool Finalizado = false;
         private GameManager gameManager;
+        private ConversationFunctions conversationFunctions;
         #endregion
 
         #region Unity Methods
         private void Start()
         {
             gameManager = GameManager.GetSingleton();
+            conversationFunctions = new ConversationFunctions();
+            conversationFunctions.Configure(this);
             EnsureResourceObjects();
             LoadConversationFromAsset();
         }
@@ -182,7 +185,7 @@ namespace Game.ConversationBox
             {
                 AudioBackground resource = resources[i];
                 UnityEngine.Object soundObject = ResolveResourceObject(resource.GUID, resource.Path);
-                entries.Add(new SoundLibraryEntry { Id = resource.Id ?? "", SoundObject = soundObject });
+                entries.Add(new SoundLibraryEntry { Id = resource.Id ?? "", SoundObject = soundObject, AudioType = resource.AudioType ?? AudioChannelType.BackgroundMusic.ToString() });
             }
             audioLibrary.SetEntries(entries);
         }
@@ -449,6 +452,7 @@ namespace Game.ConversationBox
             pnlNext.SetActive(false);
             if (CursorNode == null) return;
             this.CursorNode = CursorNode;
+            ExecuteNodeFunctions(CursorNode);
             if (actorManager != null) actorManager.UpdateTalkingActor(CursorNode.SpeakerActorId);
             switch (ConversationNodeUtility.ParseConversationNodeType(CursorNode.NodeType))
             {
@@ -459,6 +463,15 @@ namespace Game.ConversationBox
                 case ConversationNodeType.End: Finalizado = true; break;
                 case ConversationNodeType.Option: break;
                 case ConversationNodeType.Observation: break;
+            }
+        }
+        private void ExecuteNodeFunctions(ConversationNode conversationNode)
+        {
+            if (conversationNode == null || conversationFunctions == null || conversationNode.Functions == null) return;
+            List<ConversationFunction> functions = conversationNode.Functions.Where(x => x != null).OrderBy(x => x.Timestamp).ToList();
+            for (int i = 0; i < functions.Count; i++)
+            {
+                conversationFunctions.ExecuteFunction(functions[i]);
             }
         }
         public void ProcessConditionalBranch(ConditionalBranch conditionalBranch)
@@ -540,6 +553,91 @@ namespace Game.ConversationBox
             if (selectedButton == null) return null;
             if (!selectedButton.transform.IsChildOf(optionContainer)) return null;
             return selectedButton;
+        }
+        #endregion
+
+        #region Function Runtime API
+        public bool SetBackgroundImage(string backgroundId)
+        {
+            if (imageBackgroundManager == null) return false;
+            imageBackgroundManager.setImageById(backgroundId);
+            return true;
+        }
+        public bool SetTitleImage(string titleId)
+        {
+            if (imageTitleManager == null) return false;
+            imageTitleManager.setImageById(titleId);
+            return true;
+        }
+        public bool ClearBackgroundImage()
+        {
+            if (imageBackgroundManager == null) return false;
+            imageBackgroundManager.setImageBySprite(null);
+            return true;
+        }
+        public bool PlayAudioById(string audioId)
+        {
+            if (audioLibrary == null || gameManager == null) return false;
+            SoundLibraryEntry audioEntry = audioLibrary.GetEntryById(audioId);
+            if (audioEntry == null) return false;
+            AudioClip audioClip = audioEntry.SoundObject as AudioClip;
+            if (audioClip == null) return false;
+            AudioChannelType channelType = ConversationNodeUtility.ParseAudioChannelType(audioEntry.AudioType);
+            gameManager.PlayConversationAudio(audioClip, channelType);
+            return true;
+        }
+        public bool StopAudioById(string audioId)
+        {
+            if (audioLibrary == null || gameManager == null) return false;
+            SoundLibraryEntry audioEntry = audioLibrary.GetEntryById(audioId);
+            if (audioEntry == null) return false;
+            AudioChannelType channelType = ConversationNodeUtility.ParseAudioChannelType(audioEntry.AudioType);
+            gameManager.StopConversationAudio(channelType);
+            return true;
+        }
+        public bool SetActorBodyPartResource(string actorId, string bodyPartId, string resourceId)
+        {
+            if (actorManager == null) return false;
+            ActorData actorData = actorManager.FindActorById(actorId);
+            if (actorData == null) return false;
+            ActorBuiltActor builtActor = actorData.GetComponent<ActorBuiltActor>();
+            if (builtActor == null) return false;
+            if (int.TryParse(bodyPartId, out int bodyPartNumericId)) return builtActor.SetBodyPartResource(bodyPartNumericId, resourceId);
+            return builtActor.SetBodyPartResource(bodyPartId, resourceId);
+        }
+        public bool SetActorBodyPartVisible(string actorId, string bodyPartId, bool visible)
+        {
+            if (actorManager == null) return false;
+            ActorData actorData = actorManager.FindActorById(actorId);
+            if (actorData == null) return false;
+            ActorBuiltActor builtActor = actorData.GetComponent<ActorBuiltActor>();
+            if (builtActor == null) return false;
+            if (int.TryParse(bodyPartId, out int bodyPartNumericId)) return builtActor.SetBodyPartVisible(bodyPartNumericId, visible);
+            return builtActor.SetBodyPartVisible(bodyPartId, visible);
+        }
+        public bool SetActorMouthMovement(string actorId, bool enabled)
+        {
+            if (actorManager == null) return false;
+            actorManager.SetActorMouthMovement(actorId, enabled);
+            return true;
+        }
+        public bool ShowActor(string actorId)
+        {
+            if (actorManager == null) return false;
+            actorManager.ShowActorById(actorId);
+            return true;
+        }
+        public bool ShowActor(string actorId, string appearDirection)
+        {
+            if (actorManager == null) return false;
+            actorManager.ShowActorById(actorId, appearDirection, actorManager.DefaultTransitionDuration);
+            return true;
+        }
+        public bool HideActor(string actorId)
+        {
+            if (actorManager == null) return false;
+            actorManager.HideActorById(actorId);
+            return true;
         }
         #endregion
     }

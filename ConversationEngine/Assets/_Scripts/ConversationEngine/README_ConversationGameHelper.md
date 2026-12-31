@@ -23,6 +23,15 @@ Implements runtime dynamic function invocation support.
 - Validates expected parameter count.
 - Converts parameter values from string inputs to target method types.
 - Invokes mapped methods for runtime behavior execution.
+- Supports case-insensitive method lookup and safer null validation.
+
+### `Game/ConversationBox/ConversationFunctions.cs`
+Implements concrete runtime functions used by `.conversation` nodes in the Game project.
+- Controls scene background and title image changes through `SceneBuilderManager`.
+- Plays and stops audio resources by resource ID and mapped audio channel type.
+- Configures actor body part nested resources and body part visibility.
+- Shows or hides actors and toggles per-actor mouth movement updates.
+- Reads and writes runtime variables through `DictionaryHelper`.
 
 ## User Guide
 
@@ -35,8 +44,9 @@ Implements runtime dynamic function invocation support.
 ### 2) Execute node functions dynamically
 1. Define function entries in conversation nodes (`MethodName` + `Parameters`).
 2. Ensure parameter keys match the target method parameter names.
-3. Run `FunctionHelper.ExecuteFunction` with the selected `ConversationFunction`.
-4. Handle method lookup and conversion failures through runtime logs.
+3. Ensure runtime flow executes node functions before node-specific behavior when needed.
+4. Run `FunctionHelper.ExecuteFunction` with the selected `ConversationFunction`.
+5. Handle method lookup and conversion failures through runtime logs.
 
 ## Use Cases
 

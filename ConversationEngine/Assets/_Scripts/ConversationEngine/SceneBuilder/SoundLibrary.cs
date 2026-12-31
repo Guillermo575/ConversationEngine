@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 namespace ConversationEngine.SceneBuilder
 {
@@ -8,6 +9,7 @@ namespace ConversationEngine.SceneBuilder
     {
         public string Id;
         public UnityEngine.Object SoundObject;
+        public string AudioType;
     }
     public class SoundLibrary : MonoBehaviour
     {
@@ -26,6 +28,11 @@ namespace ConversationEngine.SceneBuilder
         public List<SoundLibraryEntry> GetEntries()
         {
             return entries;
+        }
+        public SoundLibraryEntry GetEntryById(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id) || entries == null) return null;
+            return entries.FirstOrDefault(x => x != null && string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase));
         }
         #endregion
     }

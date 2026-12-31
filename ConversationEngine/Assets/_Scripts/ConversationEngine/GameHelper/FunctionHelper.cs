@@ -1,23 +1,27 @@
 using ConversationEngine.ConversationScheme;
 using System;
+using System.Collections.Generic;
 using System.Reflection;
+using UnityEngine;
 namespace ConversationEngine.GameHelper
 {
     public class FunctionHelper
     {
         public void ExecuteFunction(ConversationFunction function)
         {
+            if (function == null || string.IsNullOrWhiteSpace(function.MethodName)) return;
             Type type = this.GetType();
-            MethodInfo method = type.GetMethod(function.MethodName, BindingFlags.Public | BindingFlags.Instance);
+            MethodInfo method = type.GetMethod(function.MethodName, BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase);
             if (method == null)
             {
-                Console.WriteLine($"Method '{function.MethodName}' not found.");
+                Debug.LogWarning($"Method '{function.MethodName}' not found.");
                 return;
             }
             ParameterInfo[] parameterInfos = method.GetParameters();
-            if (parameterInfos.Length != function.Parameters.Count)
+            Dictionary<string, string> inputParameters = function.Parameters ?? new Dictionary<string, string>();
+            if (parameterInfos.Length != inputParameters.Count)
             {
-                Console.WriteLine("Number of parameters does not match the method.");
+                Debug.LogWarning($"Number of parameters does not match the method '{function.MethodName}'.");
                 return;
             }
             object[] parameters = new object[parameterInfos.Length];
@@ -25,7 +29,7 @@ namespace ConversationEngine.GameHelper
             {
                 ParameterInfo paramInfo = parameterInfos[i];
                 string paramName = paramInfo.Name;
-                if (function.Parameters.TryGetValue(paramName, out string paramValue))
+                if (inputParameters.TryGetValue(paramName, out string paramValue))
                 {
                     try
                     {
@@ -33,13 +37,13 @@ namespace ConversationEngine.GameHelper
                     }
                     catch (Exception)
                     {
-                        Console.WriteLine($"Could not convert parameter '{paramName}' to type '{paramInfo.ParameterType}'.");
+                        Debug.LogWarning($"Could not convert parameter '{paramName}' to type '{paramInfo.ParameterType}'.");
                         return;
                     }
                 }
                 else
                 {
-                    Console.WriteLine($"Missing parameter '{paramName}' in the dictionary.");
+                    Debug.LogWarning($"Missing parameter '{paramName}' in the dictionary for method '{function.MethodName}'.");
                     return;
                 }
             }

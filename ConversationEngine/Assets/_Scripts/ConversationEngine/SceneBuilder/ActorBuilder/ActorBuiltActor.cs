@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 using UnityEngine;
 namespace ConversationEngine.SceneBuilder.ActorBuilder
 {
@@ -95,6 +96,28 @@ namespace ConversationEngine.SceneBuilder.ActorBuilder
         {
             if (!bodyPartById.TryGetValue(bodyPartId, out ActorBuiltBodyPart bodyPart) || bodyPart == null) return false;
             bodyPart.SetCurrentResource(resourceId);
+            return true;
+        }
+        public bool SetBodyPartResource(string bodyPartName, string resourceId)
+        {
+            if (string.IsNullOrWhiteSpace(bodyPartName)) return false;
+            ActorBuiltBodyPart bodyPart = bodyParts.FirstOrDefault(x => x != null && string.Equals(x.BodyPartName, bodyPartName, StringComparison.OrdinalIgnoreCase));
+            if (bodyPart == null) return false;
+            bodyPart.SetCurrentResource(resourceId);
+            return true;
+        }
+        public bool SetBodyPartVisible(int bodyPartId, bool visible)
+        {
+            if (!bodyPartById.TryGetValue(bodyPartId, out ActorBuiltBodyPart bodyPart) || bodyPart == null) return false;
+            bodyPart.SetBodyPartVisible(visible);
+            return true;
+        }
+        public bool SetBodyPartVisible(string bodyPartName, bool visible)
+        {
+            if (string.IsNullOrWhiteSpace(bodyPartName)) return false;
+            ActorBuiltBodyPart bodyPart = bodyParts.FirstOrDefault(x => x != null && string.Equals(x.BodyPartName, bodyPartName, StringComparison.OrdinalIgnoreCase));
+            if (bodyPart == null) return false;
+            bodyPart.SetBodyPartVisible(visible);
             return true;
         }
         #endregion

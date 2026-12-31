@@ -122,6 +122,10 @@ namespace ConversationEngine.SceneBuilder.ActorBuilder
             }
             ApplyPivotOverrides(targetResource.OverridePivotPoints);
         }
+        public void SetBodyPartVisible(bool visible)
+        {
+            gameObject.SetActive(visible);
+        }
         private void ApplyPivotOverrides(List<PivotPoint> overridePivots)
         {
             for (int i = 0; i < pivotPoints.Count; i++)
