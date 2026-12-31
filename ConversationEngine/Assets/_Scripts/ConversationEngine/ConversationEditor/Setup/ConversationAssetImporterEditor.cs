@@ -67,7 +67,7 @@ namespace ConversationEngine.ConversationEditor.Setup
             try
             {
                 string jsonContent = File.ReadAllText(importer.assetPath);
-                conversationData = ConversationNodeUtility.DeserializeConversationData(jsonContent);
+                conversationData = JsonUtility.FromJson<ConversationData>(jsonContent);
                 isValidConversation = conversationData != null && conversationData.ConversationManager != null && conversationData.ResourceManager != null;
                 if (!isValidConversation) return;
                 graphView.SetConversationData(conversationData);

@@ -392,7 +392,7 @@ namespace ConversationEngine.ConversationEditor
         {
             if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath)) return;
             string json = File.ReadAllText(filePath);
-            conversationData = ConversationNodeUtility.DeserializeConversationData(json);
+            conversationData = JsonUtility.FromJson<ConversationData>(json);
             if (conversationData == null)
             {
                 EditorUtility.DisplayDialog("Error", "Failed to load conversation file.", "OK");
