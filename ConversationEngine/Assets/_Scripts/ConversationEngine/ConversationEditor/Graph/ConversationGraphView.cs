@@ -1047,7 +1047,7 @@ namespace ConversationEngine.ConversationEditor.Graph
                 Functions = node.Functions?.Select(f => new ConversationFunction
                 {
                     MethodName = f.MethodName,
-                    Parameters = new Dictionary<string, string>(f.Parameters ?? new Dictionary<string, string>()),
+                    Parameters = new List<ParameterItem>(f.Parameters ?? new List<ParameterItem>()),
                     Timestamp = f.Timestamp
                 }).ToList(),
                 conditionalBranch = node.conditionalBranch != null ? new ConditionalBranch

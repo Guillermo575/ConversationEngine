@@ -739,7 +739,7 @@ namespace ConversationEngine.ConversationEditor.Panel
             for (int i = 0; i < functions.Count; i++)
             {
                 var func = functions[i];
-                if (func.Parameters == null) func.Parameters = new Dictionary<string, string>();
+                if (func.Parameters == null) func.Parameters = new List<ParameterItem>();
                 EditorGUILayout.BeginVertical("box");
                 EditorGUI.BeginDisabledGroup(true);
                 EditorGUILayout.TextField(new GUIContent("Function", "Captured function name."), func.MethodName ?? "", GUILayout.ExpandWidth(true));
@@ -752,13 +752,15 @@ namespace ConversationEngine.ConversationEditor.Panel
                     var parameterOrder = GetFunctionParameterOrder(func);
                     foreach (var parameterName in parameterOrder)
                     {
-                        if (!func.Parameters.ContainsKey(parameterName)) func.Parameters[parameterName] = "";
+                        ConversationNodeUtility.EnsureFunctionParameterItem(func.Parameters, parameterName, "");
                         EditorGUILayout.BeginHorizontal();
                         EditorGUI.BeginDisabledGroup(true);
                         EditorGUILayout.TextField(new GUIContent("", "Parameter name."), parameterName, GUILayout.Width(130));
                         EditorGUI.EndDisabledGroup();
                         string parameterTooltip = GetFunctionParameterTooltip(func.MethodName, parameterName);
-                        func.Parameters[parameterName] = DrawFunctionParameterValueField("", func.MethodName, parameterName, parameterTooltip, func.Parameters[parameterName] ?? "", func.Parameters);
+                        string currentValue = ConversationNodeUtility.GetFunctionParameterValue(func.Parameters, parameterName);
+                        string updatedValue = DrawFunctionParameterValueField("", func.MethodName, parameterName, parameterTooltip, currentValue ?? "", func.Parameters);
+                        ConversationNodeUtility.SetFunctionParameterValue(func.Parameters, parameterName, updatedValue);
                         EditorGUILayout.EndHorizontal();
                     }
                 }
@@ -889,7 +891,9 @@ namespace ConversationEngine.ConversationEditor.Panel
                 var newFunction = new ConversationFunction
                 {
                     MethodName = methodName,
-                    Parameters = new Dictionary<string, string>(pendingFunctionParameters),
+                    Parameters = pendingFunctionParameters
+                        .Select(parameter => new ParameterItem { Key = parameter.Key, Value = parameter.Value ?? "" })
+                        .ToList(),
                     Timestamp = pendingFunctionTimestamp
                 };
                 functions.Add(newFunction);
@@ -915,6 +919,24 @@ namespace ConversationEngine.ConversationEditor.Panel
             var definitions = ConversationFunctionLibrary.GetFunctionParameters(functionName);
             if (definitions == null) return "Parameter value.";
             return definitions.TryGetValue(parameterName, out string description) ? description : "Parameter value.";
+        }
+
+        private string DrawFunctionParameterValueField(string selectedCategory, string functionName, string parameterName, string parameterTooltip, string currentValue, List<ParameterItem> parameters)
+        {
+            if (!IsBodyPartsFunction(selectedCategory, functionName)) return EditorGUILayout.TextField(new GUIContent(parameterName, parameterTooltip), currentValue ?? "", GUILayout.ExpandWidth(true));
+            switch (GetBodyPartParameterType(parameterName))
+            {
+                case "actor":
+                    return DrawActorParameterDropdown(new GUIContent(parameterName, parameterTooltip), currentValue);
+                case "bodypart":
+                    return DrawBodyPartParameterDropdown(new GUIContent(parameterName, parameterTooltip), currentValue, parameters);
+                case "pivot":
+                    return DrawPivotPointParameterDropdown(new GUIContent(parameterName, parameterTooltip), currentValue, parameters);
+                case "resource":
+                    return DrawNestedResourceParameterDropdown(new GUIContent(parameterName, parameterTooltip), currentValue, parameters);
+                default:
+                    return EditorGUILayout.TextField(new GUIContent(parameterName, parameterTooltip), currentValue ?? "", GUILayout.ExpandWidth(true));
+            }
         }
 
         private string DrawFunctionParameterValueField(string selectedCategory, string functionName, string parameterName, string parameterTooltip, string currentValue, Dictionary<string, string> parameters)
@@ -944,18 +966,12 @@ namespace ConversationEngine.ConversationEditor.Panel
 
         private string GetBodyPartParameterType(string parameterName)
         {
-            string normalized = NormalizeParameterName(parameterName);
+            string normalized = ConversationNodeUtility.NormalizeParameterName(parameterName);
             if (normalized.Contains("actor")) return "actor";
             if (normalized.Contains("bodypart")) return "bodypart";
             if (normalized.Contains("pivot")) return "pivot";
             if (normalized.Contains("nestedresource") || normalized.Contains("resource")) return "resource";
             return "text";
-        }
-
-        private string NormalizeParameterName(string value)
-        {
-            if (string.IsNullOrWhiteSpace(value)) return "";
-            return new string(value.Where(char.IsLetterOrDigit).ToArray()).ToLowerInvariant();
         }
 
         private string DrawActorParameterDropdown(GUIContent label, string currentValue)
@@ -979,6 +995,21 @@ namespace ConversationEngine.ConversationEditor.Panel
             return DrawDropdownField(label, currentValue, actorValues, actorLabels, true);
         }
 
+        private string DrawBodyPartParameterDropdown(GUIContent label, string currentValue, List<ParameterItem> parameters)
+        {
+            string selectedActorId = GetParameterValue(parameters, "actorId", "actor");
+            var bodyParts = GetBodyPartsForActor(selectedActorId);
+            var values = new List<string> { "" };
+            var labels = new List<string> { "(None)" };
+            foreach (var bodyPart in bodyParts)
+            {
+                values.Add(bodyPart.Id.ToString(CultureInfo.InvariantCulture));
+                labels.Add($"{bodyPart.Id} - {bodyPart.Name}");
+            }
+            bool hasActor = !string.IsNullOrWhiteSpace(selectedActorId);
+            return DrawDropdownField(label, currentValue, values, labels, hasActor);
+        }
+
         private string DrawBodyPartParameterDropdown(GUIContent label, string currentValue, Dictionary<string, string> parameters)
         {
             string selectedActorId = GetParameterValue(parameters, "actorId", "actor");
@@ -992,6 +1023,34 @@ namespace ConversationEngine.ConversationEditor.Panel
             }
             bool hasActor = !string.IsNullOrWhiteSpace(selectedActorId);
             return DrawDropdownField(label, currentValue, values, labels, hasActor);
+        }
+
+        private string DrawPivotPointParameterDropdown(GUIContent label, string currentValue, List<ParameterItem> parameters)
+        {
+            string selectedActorId = GetParameterValue(parameters, "actorId", "actor");
+            string selectedBodyPartId = GetParameterValue(parameters, "bodyPartId", "bodypart");
+            BodyPartData selectedBodyPart = GetSelectedBodyPart(selectedActorId, selectedBodyPartId);
+            var values = new List<string> { "" };
+            var labels = new List<string> { "(None)" };
+            if (selectedBodyPart != null)
+            {
+                var pivotPoints = new List<PivotPoint>();
+                if (selectedBodyPart.PivotPoints != null) pivotPoints.AddRange(selectedBodyPart.PivotPoints.Where(pivot => pivot != null));
+                if (selectedBodyPart.NestedResources != null)
+                {
+                    foreach (var nestedResource in selectedBodyPart.NestedResources.Where(resource => resource != null && resource.PivotPoints != null))
+                    {
+                        foreach (var pivotPoint in nestedResource.PivotPoints.Where(pivot => pivot != null && pivotPoints.All(existing => existing.Id != pivot.Id))) pivotPoints.Add(pivotPoint);
+                    }
+                }
+                foreach (var pivotPoint in pivotPoints.OrderBy(pivot => pivot.Id))
+                {
+                    values.Add(pivotPoint.Id.ToString(CultureInfo.InvariantCulture));
+                    labels.Add($"{pivotPoint.Id} - {pivotPoint.Name}");
+                }
+            }
+            bool canEdit = !string.IsNullOrWhiteSpace(selectedActorId) && selectedBodyPart != null;
+            return DrawDropdownField(label, currentValue, values, labels, canEdit);
         }
 
         private string DrawPivotPointParameterDropdown(GUIContent label, string currentValue, Dictionary<string, string> parameters)
@@ -1016,6 +1075,25 @@ namespace ConversationEngine.ConversationEditor.Panel
                 {
                     values.Add(pivotPoint.Id.ToString(CultureInfo.InvariantCulture));
                     labels.Add($"{pivotPoint.Id} - {pivotPoint.Name}");
+                }
+            }
+            bool canEdit = !string.IsNullOrWhiteSpace(selectedActorId) && selectedBodyPart != null;
+            return DrawDropdownField(label, currentValue, values, labels, canEdit);
+        }
+
+        private string DrawNestedResourceParameterDropdown(GUIContent label, string currentValue, List<ParameterItem> parameters)
+        {
+            string selectedActorId = GetParameterValue(parameters, "actorId", "actor");
+            string selectedBodyPartId = GetParameterValue(parameters, "bodyPartId", "bodypart");
+            BodyPartData selectedBodyPart = GetSelectedBodyPart(selectedActorId, selectedBodyPartId);
+            var values = new List<string> { "" };
+            var labels = new List<string> { "(None)" };
+            if (selectedBodyPart?.NestedResources != null)
+            {
+                foreach (var resource in selectedBodyPart.NestedResources.Where(resource => resource != null && !string.IsNullOrWhiteSpace(resource.Id)).GroupBy(resource => resource.Id).Select(group => group.First()).OrderBy(resource => resource.Id))
+                {
+                    values.Add(resource.Id);
+                    labels.Add(resource.Id);
                 }
             }
             bool canEdit = !string.IsNullOrWhiteSpace(selectedActorId) && selectedBodyPart != null;
@@ -1064,10 +1142,23 @@ namespace ConversationEngine.ConversationEditor.Panel
             if (parameters == null || aliases == null || aliases.Length == 0) return "";
             foreach (var alias in aliases)
             {
-                string normalizedAlias = NormalizeParameterName(alias);
-                var keyMatch = parameters.Keys.FirstOrDefault(key => NormalizeParameterName(key) == normalizedAlias);
+                string normalizedAlias = ConversationNodeUtility.NormalizeParameterName(alias);
+                var keyMatch = parameters.Keys.FirstOrDefault(key => ConversationNodeUtility.NormalizeParameterName(key) == normalizedAlias);
                 if (string.IsNullOrWhiteSpace(keyMatch)) continue;
                 return parameters[keyMatch] ?? "";
+            }
+            return "";
+        }
+
+        private string GetParameterValue(List<ParameterItem> parameters, params string[] aliases)
+        {
+            if (parameters == null || aliases == null || aliases.Length == 0) return "";
+            foreach (var alias in aliases)
+            {
+                string normalizedAlias = ConversationNodeUtility.NormalizeParameterName(alias);
+                var parameter = parameters.FirstOrDefault(item => item != null && ConversationNodeUtility.NormalizeParameterName(item.Key) == normalizedAlias);
+                if (parameter == null) continue;
+                return parameter.Value ?? "";
             }
             return "";
         }
@@ -1257,17 +1348,23 @@ namespace ConversationEngine.ConversationEditor.Panel
 
         private IEnumerable<string> GetFunctionParameterOrder(ConversationFunction function)
         {
+            if (function.Parameters == null) function.Parameters = new List<ParameterItem>();
             var predefinedParameters = ConversationFunctionLibrary.GetFunctionParameters(function.MethodName);
             if (predefinedParameters != null)
             {
                 foreach (var key in predefinedParameters.Keys)
                 {
-                    if (!function.Parameters.ContainsKey(key)) function.Parameters[key] = "";
+                    ConversationNodeUtility.EnsureFunctionParameterItem(function.Parameters, key, "");
                 }
-                foreach (var key in function.Parameters.Keys.Where(k => !predefinedParameters.ContainsKey(k)).ToList()) function.Parameters.Remove(key);
+                function.Parameters.RemoveAll(parameter => parameter == null || string.IsNullOrWhiteSpace(parameter.Key) || !predefinedParameters.ContainsKey(parameter.Key));
                 return predefinedParameters.Keys;
             }
-            return function.Parameters.Keys.OrderBy(key => key).ToList();
+            return function.Parameters
+                .Where(parameter => parameter != null && !string.IsNullOrWhiteSpace(parameter.Key))
+                .Select(parameter => parameter.Key)
+                .Distinct()
+                .OrderBy(key => key)
+                .ToList();
         }
         #endregion
 

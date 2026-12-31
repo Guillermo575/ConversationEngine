@@ -218,5 +218,49 @@ namespace ConversationEngine.ConversationScheme
             }
         }
         #endregion
+
+        #region Dictionary Helper
+        public static void EnsureFunctionParameterItem(List<ParameterItem> parameters, string key, string defaultValue)
+        {
+            if (parameters == null || string.IsNullOrWhiteSpace(key)) return;
+            ParameterItem existingItem = parameters.FirstOrDefault(parameter => parameter != null && parameter.Key == key);
+            if (existingItem != null)
+            {
+                if (existingItem.Value == null) existingItem.Value = defaultValue ?? "";
+                return;
+            }
+            parameters.Add(new ParameterItem
+            {
+                Key = key,
+                Value = defaultValue ?? ""
+            });
+        }
+        public static string GetFunctionParameterValue(List<ParameterItem> parameters, string key)
+        {
+            if (parameters == null || string.IsNullOrWhiteSpace(key)) return "";
+            ParameterItem parameter = parameters.FirstOrDefault(item => item != null && item.Key == key);
+            return parameter?.Value ?? "";
+        }
+        public static void SetFunctionParameterValue(List<ParameterItem> parameters, string key, string value)
+        {
+            if (parameters == null || string.IsNullOrWhiteSpace(key)) return;
+            ParameterItem parameter = parameters.FirstOrDefault(item => item != null && item.Key == key);
+            if (parameter != null)
+            {
+                parameter.Value = value ?? "";
+                return;
+            }
+            parameters.Add(new ParameterItem
+            {
+                Key = key,
+                Value = value ?? ""
+            });
+        }
+        public static string NormalizeParameterName(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value)) return "";
+            return new string(value.Where(char.IsLetterOrDigit).ToArray()).ToLowerInvariant();
+        }
+        #endregion
     }
 }

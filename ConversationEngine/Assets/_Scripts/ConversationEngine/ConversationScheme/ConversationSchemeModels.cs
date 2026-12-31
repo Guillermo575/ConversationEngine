@@ -218,10 +218,16 @@ namespace ConversationEngine.ConversationScheme
     public class ConversationFunction
     {
         public string MethodName;
-        public Dictionary<string, string> Parameters = new Dictionary<string, string>();
+        public List<ParameterItem> Parameters = new List<ParameterItem>();
         public int Timestamp = 0;
     }
 
+    [Serializable]
+    public class ParameterItem
+    {
+        public string Key;
+        public string Value;
+    }
     [Serializable]
     public class ConversationEditorSettings
     {

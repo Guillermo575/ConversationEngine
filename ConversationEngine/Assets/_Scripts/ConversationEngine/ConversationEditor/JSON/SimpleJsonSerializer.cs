@@ -181,10 +181,10 @@ namespace ConversationEngine.ConversationEditor.JSON
                     sb.AppendLine("            \"Parameters\": {");
                     if (func.Parameters != null && func.Parameters.Count > 0)
                     {
-                        var keys = func.Parameters.Keys.ToList();
+                        var keys = func.Parameters.Select(p => p.Key).ToList();
                         for (int j = 0; j < keys.Count; j++)
                         {
-                            sb.Append($"              \"{EscapeString(keys[j])}\": \"{EscapeString(func.Parameters[keys[j]])}\"");
+                            sb.Append($"              \"{EscapeString(keys[j])}\": \"{EscapeString(func.Parameters.First(p => p.Key == keys[j]).Value)}\"");
                             if (j < keys.Count - 1) sb.Append(",");
                             sb.AppendLine();
                         }

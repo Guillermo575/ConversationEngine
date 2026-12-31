@@ -18,7 +18,7 @@ namespace ConversationEngine.GameHelper
                 return;
             }
             ParameterInfo[] parameterInfos = method.GetParameters();
-            Dictionary<string, string> inputParameters = function.Parameters ?? new Dictionary<string, string>();
+            List<ParameterItem> inputParameters = function.Parameters ?? new List<ParameterItem>();
             if (parameterInfos.Length != inputParameters.Count)
             {
                 Debug.LogWarning($"Number of parameters does not match the method '{function.MethodName}'.");
@@ -29,11 +29,12 @@ namespace ConversationEngine.GameHelper
             {
                 ParameterInfo paramInfo = parameterInfos[i];
                 string paramName = paramInfo.Name;
-                if (inputParameters.TryGetValue(paramName, out string paramValue))
+                ParameterItem paramItem = inputParameters.Find(p => p.Key == paramName);
+                if (paramItem != null)
                 {
                     try
                     {
-                        parameters[i] = Convert.ChangeType(paramValue, paramInfo.ParameterType);
+                        parameters[i] = Convert.ChangeType(paramItem.Value, paramInfo.ParameterType);
                     }
                     catch (Exception)
                     {

@@ -55,8 +55,8 @@
         "Id": 1,
         "NodeType": "Start",
         "EditorPosition": {
-          "x": 397.6135,
-          "y": 485.2839
+          "x": 397.61349487304688,
+          "y": 485.28390502929688
         },
         "EditorSize": {
           "x": 150.0,
@@ -73,8 +73,8 @@
         "Id": 2,
         "NodeType": "Function",
         "EditorPosition": {
-          "x": 520.5844,
-          "y": 721.9803
+          "x": 520.58441162109375,
+          "y": 721.98028564453125
         },
         "EditorSize": {
           "x": 180.0,
@@ -84,16 +84,22 @@
         "Functions": [
           {
             "MethodName": "SetBackground",
-            "Parameters": {
-              "backgroundId": "bg_tavern"
-            },
+            "Parameters": [
+              {
+                "Key": "backgroundId",
+                "Value": "bg_tavern"
+              }
+            ],
             "Timestamp": 0
           },
           {
             "MethodName": "PlayAudio",
-            "Parameters": {
-              "audioId": "BGM_castle"
-            },
+            "Parameters": [
+              {
+                "Key": "audioId",
+                "Value": "BGM_castle"
+              }
+            ],
             "Timestamp": 0
           }
         ],
@@ -108,8 +114,8 @@
         "NodeType": "Dialogue",
         "Text": "Many years ago, in a distant land, an old kingdom stood against the shadows.",
         "EditorPosition": {
-          "x": 492.7272,
-          "y": 941.553833
+          "x": 492.72720336914063,
+          "y": 941.5538330078125
         },
         "EditorSize": {
           "x": 200.0,
@@ -148,8 +154,8 @@
         "NodeType": "Dialogue",
         "Text": "Greetings, traveler. You look troubled. Is something wrong?",
         "EditorPosition": {
-          "x": 400.909,
-          "y": 1088.182
+          "x": 400.90899658203125,
+          "y": 1088.1820068359375
         },
         "EditorSize": {
           "x": 200.0,
@@ -169,8 +175,8 @@
         "NodeType": "Dialogue",
         "Text": "I come from the royal court. The princess was taken at dawn by raiders from Blackstone Keep.",
         "EditorPosition": {
-          "x": 399.0908,
-          "y": 1298.183
+          "x": 399.09078979492188,
+          "y": 1298.1829833984375
         },
         "EditorSize": {
           "x": 200.0,
@@ -191,7 +197,7 @@
         "Text": "Will you accept this mission and help us rescue her?",
         "EditorPosition": {
           "x": 100.0,
-          "y": 1393.636
+          "y": 1393.635986328125
         },
         "EditorSize": {
           "x": 200.0,
@@ -211,8 +217,8 @@
         "NodeType": "Dialogue",
         "Text": "What do you want to do?",
         "EditorPosition": {
-          "x": 619.675659,
-          "y": 1647.8
+          "x": 619.6756591796875,
+          "y": 1647.800048828125
         },
         "EditorSize": {
           "x": 200.0,
@@ -225,12 +231,12 @@
             "NodeType": "Option",
             "Text": "Yes",
             "EditorPosition": {
-              "x": 230.9499,
-              "y": 26.03723
+              "x": 230.94990539550781,
+              "y": 26.037229537963867
             },
             "EditorSize": {
               "x": 150.0,
-              "y": 40.76929
+              "y": 40.769290924072266
             },
             "NextNodeId": 8,
             "HideOption": false
@@ -240,8 +246,8 @@
             "NodeType": "Option",
             "Text": "Alright, but you will pay me double",
             "EditorPosition": {
-              "x": 492.8951,
-              "y": -23.59608
+              "x": 492.89511108398438,
+              "y": -23.596080780029297
             },
             "EditorSize": {
               "x": 150.0,
@@ -255,8 +261,8 @@
             "NodeType": "Option",
             "Text": "Can you repeat that again?",
             "EditorPosition": {
-              "x": 237.3344,
-              "y": 133.6241
+              "x": 237.33439636230469,
+              "y": 133.62409973144531
             },
             "EditorSize": {
               "x": 150.0,
@@ -270,8 +276,8 @@
             "NodeType": "Option",
             "Text": "No thanks",
             "EditorPosition": {
-              "x": 171.7192,
-              "y": 274.883
+              "x": 171.71919250488281,
+              "y": 274.88299560546875
             },
             "EditorSize": {
               "x": 150.0,
@@ -292,12 +298,12 @@
         "NodeType": "Dialogue",
         "Text": "Thank you, brave knight. We leave at first light.",
         "EditorPosition": {
-          "x": 231.9231,
-          "y": 1819.339
+          "x": 231.923095703125,
+          "y": 1819.3389892578125
         },
         "EditorSize": {
-          "x": 200.7692,
-          "y": 109.2308
+          "x": 200.76919555664063,
+          "y": 109.23079681396484
         },
         "SpeakerActorId": "Actor2",
         "NextNodeId": 11,
@@ -313,8 +319,8 @@
         "NodeType": "Dialogue",
         "Text": "I... understand. Very well. Deal.",
         "EditorPosition": {
-          "x": 697.1427,
-          "y": 2054.287
+          "x": 697.1427001953125,
+          "y": 2054.287109375
         },
         "EditorSize": {
           "x": 200.0,
@@ -334,12 +340,12 @@
         "NodeType": "Dialogue",
         "Text": "Without a word, the knight turns around and walks away.",
         "EditorPosition": {
-          "x": 178.8462,
-          "y": 1959.231
+          "x": 178.84620666503906,
+          "y": 1959.23095703125
         },
         "EditorSize": {
-          "x": 258.4615,
-          "y": 93.84607
+          "x": 258.46148681640625,
+          "y": 93.8460693359375
         },
         "NextNodeId": 12,
         "conditionalBranch": {
@@ -353,8 +359,8 @@
         "NodeType": "Dialogue",
         "Text": "At sunrise, they depart toward the hideout where the princess was taken.",
         "EditorPosition": {
-          "x": 424.2857,
-          "y": 2225.713
+          "x": 424.28570556640625,
+          "y": 2225.712890625
         },
         "EditorSize": {
           "x": 200.0,
@@ -372,8 +378,8 @@
         "NodeType": "Dialogue",
         "Text": "THE END",
         "EditorPosition": {
-          "x": 177.1429,
-          "y": 2098.573
+          "x": 177.14289855957031,
+          "y": 2098.572998046875
         },
         "EditorSize": {
           "x": 150.0,
@@ -391,8 +397,8 @@
         "NodeType": "Dialogue",
         "Text": "TO BE CONTINUED",
         "EditorPosition": {
-          "x": 337.2727,
-          "y": 2405.455
+          "x": 337.272705078125,
+          "y": 2405.455078125
         },
         "EditorSize": {
           "x": 150.0,
@@ -409,8 +415,8 @@
         "Id": 14,
         "NodeType": "End",
         "EditorPosition": {
-          "x": 184.5454,
-          "y": 2671.818
+          "x": 184.54539489746094,
+          "y": 2671.818115234375
         },
         "EditorSize": {
           "x": 150.0,
@@ -426,12 +432,12 @@
     ]
   },
   "EditorSettings": {
-    "Zoom": 0.700000167,
+    "Zoom": 0.70000016689300537,
     "IsResourcePanelHidden": false,
     "IsReadOnly": false,
     "CameraPosition": {
-      "x": 312.136475,
-      "y": -390.738831
+      "x": 312.136474609375,
+      "y": -390.73883056640625
     }
   }
 }
